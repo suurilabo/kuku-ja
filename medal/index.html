@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>メダルにちょうせん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE gentle and warm, for 7-8 year olds in Japan: a friendly hornbill (kokomo) talks to the child
+   IDEA a run of mixed facts that gets harder; one mistake ends it; bronze, silver and gold medals
+   PICTURE the scene drawn large and softly alive: gondolas sway, players bounce
+   COLOUR soft sky ground, white cards with pastel edges, coral, leaf green and sunny yellow
+   TYPE Fredoka for numbers and titles, Nunito for words
+   LAYOUT phone: bird and bubble, scene, table, keypad; wide: scene left, table and keypad right */
+:root{color-scheme:light;--bg:#e3f4f1;--bg2:#ffffff;--card:#ffffff;--ink:#273449;--soft:#62708a;--line:#d6e6f5;--coral:#ff7a59;--leaf:#2fa86b;--sun:#ffb703;--sky:#4aa3df;--key:#f4f9ff}
+:root[data-theme=light]{color-scheme:light}
+
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(var(--bg),var(--bg2) 420px);background-color:var(--bg2);color:var(--ink);font:500 18px/1.5 Nunito,'M PLUS Rounded 1c',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:14px max(16px,4vw) 32px}
+h1{font:600 clamp(28px,6vw,38px)/1.05 Fredoka,'M PLUS Rounded 1c',system-ui,sans-serif;margin:4px 0 10px;color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:8px}
+.chip{flex:none;font:600 18px Fredoka,'M PLUS Rounded 1c',sans-serif;min-height:44px;min-width:56px;padding:0 14px;border-radius:22px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--sky);color:#fff;border-color:var(--sky)}
+.chip.fin::after{content:" ★";color:var(--sun)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:820px){.grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.side{position:sticky;top:12px}}
+.talk{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:end;margin-bottom:12px}
+.bird{width:76px;height:76px;display:block}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px 20px 20px 6px;padding:10px 14px;min-height:64px}
+.bubble .q{margin:0;font-weight:700;padding-right:34px}
+.snd{position:absolute;top:4px;right:4px;width:36px;height:36px;border-radius:18px;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.snd svg{width:22px;height:22px}
+
+.bubble .q b{font:600 1.15em Fredoka,'M PLUS Rounded 1c',sans-serif;color:var(--coral)}
+.bubble .m{margin:4px 0 0;color:var(--soft)}
+.bubble .m.good{color:var(--leaf);font-weight:800}
+.bubble .m.try{color:var(--ink)}
+.fig{border-radius:22px;overflow:hidden;border:2px solid var(--line);background:var(--card)}
+.fig svg{display:block;width:100%;height:auto;max-height:52vh}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{min-height:52px;padding:0 22px;border-radius:26px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 19px Fredoka,'M PLUS Rounded 1c',sans-serif;cursor:pointer}
+.btn.main{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 4px 0 #994935}
+.btn.main:active{transform:translateY(3px);box-shadow:0 1px 0 #994935}
+.btn[disabled]{opacity:.35;cursor:default;box-shadow:none}
+.tbl{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px 14px;margin-bottom:12px}
+.tbl h2{font:600 18px Fredoka,'M PLUS Rounded 1c',sans-serif;margin:2px 0 6px;color:var(--soft)}
+.r{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:10px;font:600 24px Fredoka,'M PLUS Rounded 1c',sans-serif;min-height:44px}
+.r.later{color:var(--line)}
+.r .ex{white-space:nowrap}
+.box{width:64px;height:44px;border-radius:14px;border:2px dashed var(--line);background:var(--key);color:var(--ink);font:600 24px Fredoka,'M PLUS Rounded 1c',sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.box.on{border:2.5px solid var(--sky);background:var(--card);box-shadow:0 0 0 4px rgba(74,163,223,0.22)}
+.box.good{border-color:transparent;background:transparent;color:var(--leaf);justify-content:flex-start}
+.plus{font:600 16px Fredoka,'M PLUS Rounded 1c',sans-serif;color:#b47b00;background:rgba(255,183,3,0.28);border-radius:12px;padding:0 8px;justify-self:start;white-space:nowrap}
+.keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.key{min-height:56px;border-radius:18px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 26px Fredoka,'M PLUS Rounded 1c',sans-serif;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.key.go{background:var(--leaf);border-color:var(--leaf);color:#fff;box-shadow:0 3px 0 #1c6540}
+.quiz{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;margin-bottom:12px}
+.quiz .q{font:600 clamp(34px,8vw,46px)/1.1 Fredoka,'M PLUS Rounded 1c',sans-serif;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.quiz .q .box{width:88px;height:60px;font-size:34px}
+.stars{display:flex;gap:4px;margin-top:10px;font-size:22px;line-height:1;color:var(--line)}
+.stars .on{color:var(--sun)}
+.sum{border-radius:22px;padding:16px;background:#ffefc8;border:2px solid var(--sun);margin-bottom:12px;text-align:center}
+.sum p{margin:0 0 6px}
+.big{font:600 clamp(26px,6vw,34px)/1.15 Fredoka,'M PLUS Rounded 1c',sans-serif}
+.medal{font-size:46px;line-height:1;color:var(--sun)}
+.note{color:var(--soft);font-size:13px;margin-top:22px}
+.hide{display:none}
+.eqm{display:none}
+.strip{display:none}
+@media(max-width:819px){
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg)}
+.wrap{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:8px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+h1,.note{display:none}
+.chips{flex:none;gap:6px;padding:0 0 6px;margin:0}
+.chips{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));overflow:visible;gap:4px}
+.chip{min-height:40px;min-width:0;font-size:18px;padding:0;position:relative}
+.chip .s{display:none}
+.chip.fin::after{content:"★";position:absolute;top:-6px;right:-3px;font-size:12px}
+.grid{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.grid>div,.side{display:contents}
+.talk{order:1;grid-template-columns:48px minmax(0,1fr);gap:6px;margin:0;flex:none}
+.bird{width:48px;height:48px}
+.bubble{padding:6px 10px;min-height:0;font-size:15px;line-height:1.35;border-radius:16px 16px 16px 4px}
+.bubble .m{margin-top:2px}
+.fig{order:2;flex:1;min-height:90px;display:flex;align-items:center;justify-content:center;border-radius:16px}
+.fig svg{width:100%;height:100%;max-height:none}
+#panel{order:3;flex:none}
+.acts{order:4;flex:none;margin:0}
+.acts .btn{flex:1;min-height:54px;font-size:20px}
+.keys{order:5;flex:none;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.key{min-height:50px;font-size:24px;border-radius:14px}
+.key[data-k="⌫"]{order:6}.key[data-k="6"]{order:7}.key[data-k="7"]{order:8}.key[data-k="8"]{order:9}.key[data-k="9"]{order:10}.key[data-k="0"]{order:11}.key.go{order:12}
+.keys.idle{display:none}
+.acts.wait{display:none}
+.tbl{display:none}
+.eqm{display:flex;align-items:center;justify-content:center;gap:10px;font:600 34px/1 Fredoka,'M PLUS Rounded 1c',sans-serif;margin:0 0 6px}
+.eqm .box{width:84px;height:52px;font-size:32px}
+.quiz{padding:8px 12px;margin-bottom:6px;border-radius:16px}
+.quiz .q{font-size:34px;justify-content:center}
+.quiz .q .box{height:52px}
+.strip{display:none;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px}
+.strip span{display:flex;flex-direction:column;align-items:center;border-radius:10px;background:var(--card);border:1.5px solid var(--line);font:600 15px/1.1 Fredoka,'M PLUS Rounded 1c',sans-serif;padding:3px 0;min-height:38px;color:var(--leaf)}
+.strip small{font:600 11px Fredoka,'M PLUS Rounded 1c',sans-serif;color:var(--soft)}
+.strip span.cur{border-color:var(--sky);border-width:2.5px}
+.sum{padding:10px;margin-bottom:6px}
+.sum .medal{font-size:26px}
+.sum .big{font-size:22px}
+.sum p{font-size:15px;margin:0 0 4px}
+}
+.fx{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;overflow:hidden;z-index:9}
+.fx i{position:absolute;width:12px;height:12px;border-radius:3px}
+@media(prefers-reduced-motion:no-preference){
+.new{animation:pop .45s cubic-bezier(.3,1.5,.6,1);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:translateY(-14px) scale(.85)}to{opacity:1;transform:none}}
+.sway{animation:sway 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-box:fill-box}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.jump{animation:jump 1.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes jump{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.bird .body{animation:bob 2.4s ease-in-out infinite;transform-box:fill-box}
+.bird.happy .body{animation:hop .6s ease-out 2}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-12px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}}
+.fx i{animation:fly 1.2s ease-out forwards}
+.bird.talking .jaw{animation:talk .2s ease-in-out infinite alternate;transform-box:view-box;transform-origin:63px 34px}
+.kang.talking .jaw{animation:munch .2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes munch{from{transform:scaleY(.4)}to{transform:scaleY(1.3)}}
+@keyframes talk{from{transform:rotate(0)}to{transform:rotate(22deg)}}
+.spin{animation:spin 1.1s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tread{animation:tread .5s linear infinite}
+@keyframes tread{to{stroke-dashoffset:-14}}
+.lane{animation:lane 1s linear infinite}
+@keyframes lane{to{stroke-dashoffset:40}}
+.zoom{animation:zoom .9s ease-in-out infinite}
+@keyframes zoom{0%,100%{opacity:.15;transform:translateX(4px)}50%{opacity:.8;transform:translateX(-4px)}}
+.wave{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:.75}100%{opacity:0;transform:translateY(-10px)}}
+.steam{animation:steam 2.6s ease-in-out infinite}
+@keyframes flick{from{transform:scaleY(.85)}to{transform:scaleY(1.1)}}
+.flame{animation:flick .35s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wave{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes fly{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+}
+
+.chip.wide{min-width:64px}
+.prow{display:flex;align-items:center;gap:8px;font:600 26px Fredoka,'M PLUS Rounded 1c',sans-serif;min-height:46px;flex-wrap:wrap}
+.prow .tag{width:14px;height:14px;border-radius:7px;flex:none}
+.prow.dim{opacity:.35}
+.parts{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:8px 14px;margin-bottom:12px}
+.ways{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ways span{font:600 15px Fredoka,'M PLUS Rounded 1c',sans-serif;background:var(--key);border-radius:12px;padding:3px 10px}
+@media(max-width:819px){.parts{padding:6px 12px;margin-bottom:6px;border-radius:16px}.prow{font-size:24px;min-height:40px}.prow .box{height:42px;width:70px;font-size:26px}.chips{grid-template-columns:repeat(7,minmax(0,1fr))}.chip{font-size:18px}}
+.stage{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;background:linear-gradient(#e6f7f5,#d2efe9)}
+.track{width:100%;max-width:520px}
+.track svg{display:block;width:100%;height:auto}
+.qcard{background:#fff;border:3px solid #2a9d8f;border-radius:22px;padding:14px 18px;display:flex;align-items:center;justify-content:center;gap:12px;font:600 clamp(40px,12vw,64px)/1 Fredoka,'M PLUS Rounded 1c',sans-serif;color:#273449;box-shadow:0 5px 0 rgba(0,0,0,.12)}
+.qcard .box{width:auto;min-width:92px;height:auto;padding:4px 10px;font-size:inherit;border-radius:16px}
+.qcard.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.timer{width:100%;max-width:360px;height:12px;border-radius:6px;background:#bfe3dc;overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:#2a9d8f;transform-origin:left}
+.timer.hide{visibility:hidden}
+.count{font:600 22px Fredoka,'M PLUS Rounded 1c',sans-serif;color:#1f6f66}
+.count b{font-size:32px}
+.info{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:10px 14px;margin-bottom:12px}
+.info p{margin:0 0 4px}
+.info .row svg{width:48px;height:48px;flex:none}
+.info .row{display:flex;align-items:center;gap:10px;font:600 20px Fredoka,'M PLUS Rounded 1c',sans-serif}
+.medals{display:flex;gap:14px;justify-content:center;margin:6px 0}
+.medals span{display:flex;flex-direction:column;align-items:center;font:700 13px Nunito,'M PLUS Rounded 1c',sans-serif;color:var(--soft)}
+.medals svg{width:46px;height:46px}
+.miss{display:flex;align-items:center;gap:14px;justify-content:center}
+.miss svg{height:110px;width:auto;max-width:140px}
+.toast{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);background:#fff;border:4px solid var(--mc);border-radius:24px;padding:14px 22px;font:600 28px Fredoka,'M PLUS Rounded 1c',sans-serif;color:#273449;text-align:center;z-index:10;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.toast svg{width:70px;height:70px;display:block;margin:0 auto 4px}
+@media(prefers-reduced-motion:no-preference){.toast{animation:toast 1.8s ease-out forwards}@keyframes toast{0%{opacity:0;transform:translate(-50%,-40%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}}
+.tiers{display:grid;gap:10px;width:100%;max-width:460px}
+.tier{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:76px;padding:8px 14px;border-radius:20px;border:3px solid var(--mc);background:#fff;color:#273449;cursor:pointer;font:inherit}
+.tier svg{width:50px;height:50px;flex:none}
+.tier .tx{flex:1;min-width:0}
+.tier b{display:block;font:600 22px Fredoka,'M PLUS Rounded 1c',sans-serif}
+.tier small{display:block;font:700 14px/1.3 Nunito,'M PLUS Rounded 1c',sans-serif;color:#62708a}
+.tier small b{display:inline;font:inherit;color:#273449}
+.tier .st{font:600 15px Fredoka,'M PLUS Rounded 1c',sans-serif;color:#2fa86b;white-space:nowrap}
+.tier.locked{border-color:#d6e6f5;background:#f3f7fb;cursor:default}
+.tier.locked .st{font-size:22px}
+.hearts{display:flex;gap:6px;font-size:28px;line-height:1;color:#d6e6f5}
+.hearts .on{color:#e63946}
+.bigmedal svg{width:120px;height:120px}
+.miss p{margin:0;font:700 16px Nunito,'M PLUS Rounded 1c',sans-serif;color:#1f6f66;max-width:170px}
+.hrow{display:flex;align-items:center;justify-content:center;gap:14px;min-height:30px}
+.hrow .num{font:600 22px Fredoka,'M PLUS Rounded 1c',sans-serif;color:#1f6f66}
+.hrow .num b{font-size:28px}
+.tbar{position:relative;width:100%;max-width:380px;height:22px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 2px #bfe3dc;margin-top:4px}
+.tbar .fill{position:absolute;left:3px;top:3px;bottom:3px;width:calc(100% - 6px);border-radius:8px;background:#2fa86b;animation:drain linear forwards}
+@keyframes drain{0%{width:calc(100% - 6px);background:#2fa86b}55%{background:#ffb703}80%{background:#ff7a59}100%{width:0;background:#e63946}}
+.tbar .rider{position:absolute;right:-16px;top:-16px;width:34px}
+.tbar .rider svg{width:34px;height:auto;display:block}
+.count{min-height:36px}
+.word{font:600 26px Fredoka,'M PLUS Rounded 1c',sans-serif;color:#e07800}
+.keys{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.keys .key{order:0!important}
+.word{font:600 30px Fredoka,'M PLUS Rounded 1c',sans-serif;color:#2fa86b}
+.word.long{font-size:22px;color:#e07800}
+.rest{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.rest .rt{margin:0;font:800 16px Nunito,'M PLUS Rounded 1c',sans-serif;color:#1f6f66;text-transform:uppercase;letter-spacing:.08em}
+.rest .rc{display:flex;align-items:center;gap:10px;font:600 clamp(30px,9vw,44px) Fredoka,'M PLUS Rounded 1c',sans-serif;color:#273449}
+.rest .rc svg{width:64px;height:64px}
+.cd{font:600 96px/1 Fredoka,'M PLUS Rounded 1c',sans-serif;color:#e63946;min-height:96px}
+@media(prefers-reduced-motion:no-preference){.cd.pop{animation:cdpop .8s ease-out}@keyframes cdpop{0%{transform:scale(2.2);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(.9);opacity:.85}}}
+.tier small.prize{color:#b47b00;font-size:13px;margin-top:2px}
+.party{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#f0c8a0 0%,#5a4a3a 45%,#14202b 85%);overflow:hidden;cursor:pointer}
+.party.p2{background:radial-gradient(circle at 50% 45%,#e8ecf0 0%,#46525e 45%,#14202b 85%)}
+.party.p3{background:radial-gradient(circle at 50% 45%,#ffe9b0 0%,#6a5a20 45%,#14202b 85%)}
+.party .pbox{position:relative;text-align:center;color:#fff;z-index:2}
+.party .pm svg{width:min(52vw,230px);height:auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.35))}
+.party .pt{font:600 clamp(36px,10vw,56px)/1 Fredoka,'M PLUS Rounded 1c',sans-serif;margin:6px 0 4px;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.party .pn{font:600 clamp(26px,7vw,36px)/1.1 Fredoka,'M PLUS Rounded 1c',sans-serif;margin:0;color:#fff3cf}
+.party .pc{font:800 18px Nunito,'M PLUS Rounded 1c',sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:6px 0 0;color:#ffd166}
+.party .tap{font:700 15px Nunito,'M PLUS Rounded 1c',sans-serif;opacity:0;margin-top:14px;transition:opacity .4s}
+.party.ready .tap{opacity:.85}
+.party .crown.big svg{width:120px;height:auto;margin-bottom:-14px}
+.party .rays{position:absolute;left:50%;top:45%;width:180vmax;height:180vmax;margin:-90vmax 0 0 -90vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.16) 0 10deg,transparent 10deg 20deg);z-index:1}
+.flyx{position:absolute;left:0;width:90px;z-index:3}
+.flyx svg{width:90px;height:auto;display:block}
+.p3 .flyx,.p3 .flyx svg{width:110px}
+.cert{border:4px double #e0a100;background:linear-gradient(#fffdf3,#fff3cf);border-radius:20px;padding:10px 14px;text-align:center;margin-bottom:12px;color:#273449}
+.cert .crown svg{width:64px;height:auto}
+.cert p{margin:0}
+.cert .ct{font:800 14px Nunito,'M PLUS Rounded 1c',sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b47b00}
+.cert .cn{font:600 32px/1.1 Fredoka,'M PLUS Rounded 1c',sans-serif}
+.cert .cd{font:700 14px Nunito,'M PLUS Rounded 1c',sans-serif;color:#62708a}
+@media(prefers-reduced-motion:no-preference){
+.party .pm{animation:pmIn .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pmIn{from{transform:scale(.2) rotateY(540deg);opacity:0}to{transform:none;opacity:1}}
+.party .pt,.party .pn,.party .pc,.party .crown{animation:up .6s .5s both}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.party .rays{animation:spinr 14s linear infinite}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.flyx{animation:crossX 4s linear infinite both}
+@keyframes crossX{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 20px))}}
+.flyy{animation:bobY 1.3s ease-in-out infinite}
+@keyframes bobY{0%,100%{transform:translateY(0)}50%{transform:translateY(-36px)}}
+.flyx .wing{animation:flap .25s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 100%}
+.flyx .w2{transform-origin:0 100%}
+@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.4)}}
+.cert .crown{animation:bob 2.4s ease-in-out infinite}
+}
+@media(max-width:819px){
+.keys .key{min-height:44px}
+.cd{font-size:80px;min-height:80px}
+.tier{min-height:64px;padding:6px 10px}.tier b{font-size:19px}.tier svg{width:42px;height:42px}.hearts{font-size:24px}
+.stage{padding:10px;gap:8px}
+.info{padding:6px 12px;margin-bottom:6px;border-radius:16px}
+.info .row{font-size:17px}
+.medals svg{width:38px;height:38px}
+.chips{display:none}
+}
+
+/* failure scene: Kokomo close-up */
+.tnt{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:rgba(18,30,40,.72);text-align:center;cursor:pointer;overflow:hidden}
+.tnt.t1{background:radial-gradient(circle at 50% 40%,rgba(255,183,3,.45),rgba(18,30,40,.8) 70%)}
+.tnt.t2{background:radial-gradient(circle at 50% 40%,rgba(154,165,177,.5),rgba(18,30,40,.85) 70%)}
+.tnt.t3{background:rgba(10,12,20,.9)}
+.tfly{position:relative;width:170px;height:170px}
+.tbird{width:170px;height:170px;display:block}
+.tcrown{position:absolute;left:50%;top:-22px;width:56px;margin-left:-28px;transform:rotate(-14deg);opacity:.9}
+.tsay{position:relative;margin-top:8px;max-width:360px;background:#fff;color:#273449;border-radius:22px;padding:14px 18px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tsay:before{content:"";position:absolute;left:50%;top:-12px;margin-left:-12px;border:12px solid transparent;border-top:0;border-bottom-color:#fff}
+.tbig{margin:0;font:700 clamp(28px,8vw,40px)/1.1 Fredoka,'M PLUS Rounded 1c',sans-serif;color:var(--mc)}
+.t1 .tbig{color:#e85d04}.t2 .tbig{color:#5c6b7a}.t3 .tbig{color:#b47b00}
+.tsub{margin:8px 0 0;font-weight:700;font-size:18px;line-height:1.35}
+.tsub:empty{display:none}
+.tscore{margin:8px 0 0;font:600 16px Fredoka,'M PLUS Rounded 1c',sans-serif;color:var(--soft)}
+.ttap{margin:14px 0 0;color:#fff;font-weight:700;font-size:14px;opacity:0;transition:opacity .3s}
+.tnt.ready .ttap{opacity:.85}
+.tnt.bye{opacity:0;transition:opacity .4s}
+@media(prefers-reduced-motion:no-preference){
+.tfly{animation:tIn 1s cubic-bezier(.3,1.3,.5,1) both}
+.tsay{animation:tPop .45s .75s cubic-bezier(.2,1.5,.4,1) both}
+.t1 .tbig{animation:tBounce .9s 1.2s ease-in-out 3}
+.t2 .tbird{animation:tLaugh .32s 1.1s ease-in-out 6}
+.t3 .tfly{animation:tSlow 1.4s ease-out both}
+@keyframes tIn{0%{transform:translate(70vw,-40vh) scale(.3) rotate(30deg)}55%{transform:translate(-30px,10px) scale(1.25) rotate(-8deg)}100%{transform:none}}
+@keyframes tSlow{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+@keyframes tPop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes tBounce{0%,100%{transform:none}50%{transform:scale(1.12) rotate(-3deg)}}
+@keyframes tLaugh{0%,100%{transform:none}25%{transform:rotate(-7deg) translateY(-6px)}75%{transform:rotate(7deg) translateY(-6px)}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>メダルにちょうせん</h1>
+  <div class="chips" id="chips"></div>
+  <div class="grid">
+    <div>
+      <div class="talk">
+        <svg class="bird kang" id="bird" viewBox="0 0 80 80" aria-hidden="true">
+          <g class="body">
+            <path d="M14 58C6 66 6 76 12 78L24 64Z" fill="#f4f4f4" stroke="#c9c9c9"/>
+            <ellipse cx="30" cy="54" rx="20" ry="18" fill="#1f2430"/>
+            <ellipse cx="32" cy="60" rx="10" ry="8" fill="#2c3342"/>
+            <circle cx="36" cy="30" r="15" fill="#1f2430"/>
+            <path d="M30 18C34 8 54 8 62 16C58 18 48 19 40 20Z" fill="#f2c14e"/>
+            <path d="M46 26C58 24 72 28 78 36C70 38 56 38 46 36Z" fill="#f2a93b"/>
+            <path class="jaw" d="M46 36C56 38 68 38 76 38C70 42 56 44 46 40Z" fill="#e08e1e"/>
+            <circle cx="40" cy="28" r="5.4" fill="#4aa3df"/><circle cx="40" cy="28" r="3.2" fill="#273449"/><circle cx="41.2" cy="26.8" r="1.1" fill="#fff"/>
+            <circle cx="34" cy="38" r="3" fill="#ff8fa3" opacity=".55"/>
+            <ellipse cx="24" cy="74" rx="6" ry="3" fill="#8a7a5a"/><ellipse cx="38" cy="74" rx="6" ry="3" fill="#8a7a5a"/>
+          </g>
+        </svg>
+        <div class="bubble" aria-live="polite"><button class="snd" id="snd" aria-label="音あり" aria-pressed="true"></button><p class="q" id="task"></p><p class="m" id="msg"></p></div>
+      </div>
+      <div class="fig"><div class="stage" id="stage"></div></div>
+      <div class="acts" id="acts"></div>
+    </div>
+    <div class="side">
+      <div id="panel"></div>
+      <div class="keys" id="keys"></div>
+    </div>
+  </div>
+  <p class="note">九九のしあげ：じゅんばんバラバラで、はやく、いみを考えて答えよう。まちがえるとそこでおわり。まちがえた九九はよく出るよ。</p>
+</div>
+<div class="fx" id="fx"></div>
+<script src="../store.js"></script>
+<script>
+{
+const R=window.KK?KK.rec('medal'):{};R.weak=R.weak||{};R.medal=R.medal||0;R.bests=R.bests||{1:0,2:0,3:0};R.pend=R.pend||{};R.runs=R.runs||0;R.fails=R.fails||{};
+if(R.best&&!R.bests[1])R.bests[1]=Math.min(R.best,30);
+if(window.KK)KK.bar();
+const save=()=>{R.best=Math.max(R.bests[1],R.bests[2],R.bests[3]);window.KK&&KK.save();};
+/* Three challenges. Each one opens when the one before is passed.
+   Bronze: 30 questions, 3 hearts, no clock. Easy first, harder in the second half.
+   Silver: 81 in a row, hard from the start, 8 s each, 6 s from question 25, 4 s from 60, 3 s from 70. A mistake starts it again.
+   Gold:   81 in a row, hard from the start, the clock gets shorter: 5 s, then 4 s from question 30, 3 s from 60, 2 s from 70. */
+const TIERS=[null,
+  {goal:30,lives:3,limit:()=>0},
+  {goal:81,lives:1,limit:n=>n<24?8:n<59?6:n<69?4:3},
+  {goal:81,lives:1,limit:n=>n<29?5:n<59?4:n<69?3:2}
+];
+const MC=['','#cd7f32','#9aa5b1','#ffb703'],MN=['','銅','銀','金'];
+const HARD=['6x7','7x6','6x8','8x6','7x7','7x8','8x7','7x9','9x7','8x8','8x9','9x8','6x9','9x6','4x7','7x4','4x8','8x4','6x6','9x9','3x7','7x3','3x8','8x3','4x6','6x4','3x9','9x3','4x9','9x4'];
+const T={
+  home:'ちょうせんをえらんでね。メダルをとると、つぎがひらくよ。',
+  rule:['30もん。<b>ハート3つ</b>。時間せいげんなし。','<b>81もんれんぞく。</b>時間がだんだん短くなる：8、6、4、3びょう。1回まちがえたら最初から。','<b>81もんれんぞく。</b>時間がだんだん短くなる：5、4、3、2びょう。'],
+  locked:m=>`さきに${MN[m-1]}メダルをとろう。`,
+  passed:'ごうかく！', best:b=>`ベスト：${b}`,
+  play:(t,n)=>t===3?'金メダルにちょうせん。':t===2?'銀メダルにちょうせん。':n<15?'あわてないで。考えて答えよう。':'むずかしいのが来るよ！',
+  rest:(L,first)=>first?`1もん<b>${L}びょう</b>。じゅんびはいい？`:`ひと休み。ここからは1もん<b>${L}びょう</b>！`,
+  restBig:L=>`${L}びょう`, restTop:first=>first?'1もんの時間':'ここからは', goNow:'スタート！',
+  short:['そう！','いいね！','すごい！','せいかい！','ナイス！','さすが！'],
+  cheer:(t,n)=>{const g=TIERS[t].goal,left=g-n;
+    if(n===Math.floor(g/2))return'半分きた！';if(left===10)return'あと10もん！';if(left===1)return'ラスト1もん！';return null;},
+  fast:['はやい！','いなずま！','すばやい！','わあ、はやい！'],
+  prize:['ごほうび：銅メダルと鳥たちのパーティー','ごほうび：銀メダルと花火と鳥たち','ごほうび：金のかんむりと、名前入りのチャンピオンしょう'],
+  champ:'九九チャンピオン', tapgo:'タップしてつづける',
+  heart:(f,v,h)=>`あっ！<b>${f} = ${v}</b>。ハートはあと${h}つ。`,
+  over:(f,v,why)=>`${why} <b>${f} = ${v}</b>。`,
+  wrong:'ざんねん！', late:'時間切れ！',
+  link:(a,b)=>b>1?`${a} × ${b-1} = ${a*(b-1)} より ${a} 大きいよ。`:`${a} が1つ分だよ。`,
+  result:(n,g,nb)=>`${g}もん中 <b>${n}</b>もん。`+(nb?' 自己ベスト！':''),
+  back:'このもんだいは、またすぐ出るよ。つぎはできるよ！',
+  win:m=>`${MN[m]}メダル！ごうかく！`, open:m=>m<3?`${MN[m+1]}メダルのちょうせんがひらいたよ。`:'きみは九九チャンピオンだ！',
+  go:'つぎへ', again:'もう一度', menu:'もどる', next:m=>`${MN[m+1]}にちょうせん`
+};
+
+const $=id=>document.getElementById(id);
+const calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const key=(a,b)=>a+'x'+b,unkey=k=>k.split('x').map(Number);
+let st={ph:'menu'},lastSay='',talkT=0,timerT=0;
+
+/* ---------- choosing the next question ---------- */
+function pool(t,n){
+  if(t===1)return n<8?[2,5]:n<15?[1,2,3,4,5]:[2,3,4,5,6,7,8,9];
+  return[2,3,4,5,6,7,8,9];
+}
+function weight(t,n,k,a,b){
+  let w=1+3*(R.weak[k]||0);const hard=HARD.includes(k);
+  if(t===1&&n>=15&&hard)w+=2+ (n>=22?3:0);
+  if(t===2)w+=hard?3:0;
+  if(t===3)w=hard?w+6:(a<=2||b<=2?w*.25:w);
+  if(b===1)w*=.3;
+  return w;
+}
+function nextFact(){
+  const due=st.due.find(d=>d.at===st.n);
+  if(due){st.due=st.due.filter(d=>d!==due);return unkey(due.k);}
+  const C=[];
+  for(const a of pool(st.t,st.n))for(let b=st.t>1?2:1;b<=9;b++){const k=key(a,b);if(st.recent.includes(k))continue;C.push([a,b,weight(st.t,st.n,k,a,b)]);}
+  let r=Math.random()*C.reduce((s,x)=>s+x[2],0);
+  for(const x of C){r-=x[2];if(r<=0)return[x[0],x[1]];}
+  return C[C.length-1].slice(0,2);
+}
+function ask(){
+  const [a,b]=nextFact();st.a=a;st.b=b;st.input='';st.judging=false;
+  st.recent.push(key(a,b));if(st.recent.length>6)st.recent.shift();
+  clearTimeout(timerT);const L=TIERS[st.t].limit(st.n);
+  /* when the clock changes (or starts), pause: show the new time and count 3, 2, 1 */
+  if(L&&L!==st.lastL){const first=!st.lastL;st.lastL=L;st.ph='rest';st.restL=L;st.restFirst=first;st.cd=3;render();sfx('tick');
+    const tok=st,step=()=>{if(st!==tok||st.ph!=='rest')return;st.cd--;if(st.cd>0){countDown();sfx('tick');restT=setTimeout(step,900);}else{st.cd=0;countDown();sfx('pop');restT=setTimeout(go,500);}};
+    restT=setTimeout(step,1300);return;}
+  go();
+}
+let restT=0;
+function go(){
+  st.ph='play';st.t0=performance.now();const L=TIERS[st.t].limit(st.n);
+  clearTimeout(timerT);if(L)timerT=setTimeout(()=>{if(st.ph==='play')miss('late');},L*1000);
+  render(true);
+}
+function countDown(){const e=$('cd');if(e){e.textContent=st.cd||T.goNow;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');}}
+function start(t){
+  /* first silver or gold try: Kokomo explains the new rules first */
+  if(t>1&&window.KK&&KK.intro('medal'+t,false,()=>start(t)))return;
+  const due=[];if(R.pend[t])due.push({k:R.pend[t],at:4});delete R.pend[t];
+  st={ph:'play',say:'',t,n:0,lastL:0,lives:TIERS[t].lives,input:'',recent:[],due,startBest:R.bests[t]};R.runs++;save();sfx('pop');ask();
+}
+function miss(why){
+  clearTimeout(timerT);
+  const k=key(st.a,st.b);R.weak[k]=Math.min(5,(R.weak[k]||0)+2);st.why=why;
+  st.bad=st.input;st.lives--;
+  if(st.lives>0){st.due.push({k,at:st.n+5});st.ph='oops';save();sfx('try');render();return;}
+  R.pend[st.t]=k;if(st.n>R.bests[st.t])R.bests[st.t]=st.n;save();
+  R.fails[st.t]=(R.fails[st.t]||0)+1;save();
+  st.ph='over';sfx('try');render();setTimeout(taunt,250);
+}
+/* ---------- when a run ends: Kokomo flies in close and talks ----------
+   bronze: big cheer-up; silver: teasing to wake up the fighting spirit; gold: one-line reason + "gold is far away" */
+let lastTaunt='';
+function taunt(){
+  const t=st.t,n=st.n,g=TIERS[t].goal,left=g-n,f=`${st.a} × ${st.b}`,v=st.a*st.b,bad=st.bad,late=st.why==='late';
+  const nb=n>st.startBest,fails=R.fails[t]||1,L=TIERS[t].limit(Math.max(0,n));
+  const p=window.KK&&KK.player(),nm=p?p.name.replace(/[<>&]/g,''):'';
+  const you=nm?nm+'さん':'きみ';
+  let big,sub,list;
+  if(t===1){
+    list=[];
+    if(left<=5)list.push([`おしい！！`,`あと${left}もんだよ、${you}！銅メダルはすぐそこ。もう1回！`]);
+    if(nb&&n>0)list.push([`自己ベスト ${n}もん！`,`${you}、どんどん強くなってるよ。もう1回いこう！`]);
+    if(n<5)list.push([`じゅんび運動おわり！`,`頭が目をさましたね。さあ、もう1回！`]);
+    if(fails>=3)list.push([`あきらめないで！`,`チャンピオンだってまちがえる。そしてまたちょうせんするんだ。${you}ならできる！`]);
+    if(n>=15&&left>5)list.push([`もう半分きたよ！`,`もう${n}もんせいかい、${you}。銅メダルが近づいてる！`]);
+    if(n>=5)list.push([`その調子、${you}！`,`${n}もんせいかい！銅メダルがまってるよ。`]);
+    list.push([`ドンマイ、ドンマイ！`,`気にしない、気にしない。きみならできる！`]);
+    sub=null;
+  }else if(t===2){
+    list=[];
+    if(late){list.push([`おそ〜い！`,`時計の勝ちだね、${you}。へへっ。リベンジする？`],[`チクタク…ドカーン！`,`${L}びょうじゃ間に合わないの？ほんとに？`]);}
+    else{list.push([`あれれ？ ${f} = ${v}`,`${bad} じゃないよ！かんたんでしょ？なんでまちがえたの？`]);}
+    const easy=[st.a,st.b].some(x=>x===1||x===2||x===5||x===10);
+    if(!late&&easy)list.push([`${f} で？！うそでしょ？`,`それ、赤ちゃん九九だよ、${you}！ココモだって知ってるよ。`]);
+    if(!late&&!easy&&st.a>=6&&st.b>=6)list.push([`${f} でつかまえた！`,`ココモはきみの弱点を見つけたぞ。へへっ。なおせるものならなおしてみな！`]);
+    if(n>=40&&left>10)list.push([`半分まで来て…ころんだ！`,`いたた！${n}もんせいかいして、ドカーン。もう1回？`]);
+    if(left<=10)list.push([`銀まであと${left}もんで…落とした！`,`つぎはさいごまで行ける？むりだと思うな…くやしかったら見せてよ！`]);
+    if(n<10)list.push([`もう？！たった${n}もん？`,`九九がとくいだと思ってたのになあ、${you}。`]);
+    if(nb)list.push([`自己ベスト${n}もん。まあまあかな…`,`…初心者にしてはね。銀は81もんだよ。へへっ。`]);
+    if(fails>=3)list.push([`${fails}回目。まだ銀なし！`,`もうあきらめる、${you}？あきらめるでしょ？`]);
+    list.push([`銀？今日はむりだね！`,`銀は強い子のもの。${you}は強い？`],[`はっはっは！`,`またココモの勝ち！じゅんびができたらおいで。`]);
+  }else{
+    /* gold: not random. The line is chosen by the situation (how many tries, how far, which fact, what kind of mistake),
+       and inside a situation the lines rotate with the number of tries, so a child who tries again and again keeps seeing new ones. */
+    const G=R.g3||(R.g3={miss:{},hist:[]});const kk=key(st.a,st.b);
+    G.miss[kk]=(G.miss[kk]||0)+1;const again=G.miss[kk];
+    G.hist.push(n);if(G.hist.length>12)G.hist.shift();save();
+    const rot=(a,o)=>a[(fails-1+(o||0))%a.length];
+    const best=R.bests[3]||0, avg5=G.hist.slice(-5).reduce((x,y)=>x+y,0)/Math.min(5,G.hist.length);
+    const slump=fails>=6&&!nb&&G.hist.slice(-5).every(x=>x<best-5);
+    const why=late?`${f} で時間切れ（${L}びょう）。`:`${f} = ${v}。きみは ${bad}。`;
+    /* what kind of mistake */
+    let kind='',other='';
+    if(!late){const b=+bad;
+      if(b===v+st.a||b===v-st.a||b===v+st.b||b===v-st.b){kind='next';const m=b===v+st.a?st.b+1:b===v-st.a?st.b-1:b===v+st.b?st.a+1:st.a-1;other=b===v+st.a||b===v-st.a?`${st.a} × ${m}`:`${m} × ${st.b}`;}
+      else if(v>9&&b===+String(v).split('').reverse().join(''))kind='swap';
+      else if(Math.abs(b-v)<=2)kind='close';
+      else{for(let i=1;i<=9&&!other;i++)for(let j=1;j<=9;j++)if(i*j===b){other=`${i} × ${j}`;break;}kind=other?'table':'none';}
+    }
+    const prev=G.hist.length>1?G.hist[G.hist.length-2]:0,gain=n-prev,pct=Math.round(n/81*100);
+    const [p1,p2]=[st.a,st.b].sort((x,y)=>x-y),pk=p1+'x'+p2;
+    const MEMO={'7x8':'5・6・7・8：56 = 7 × 8。数字がならんでいるよ。','6x7':'6 × 7 = 42。「しちろく 42」を3回となえよう。','6x8':'6 × 8 = 48。6 × 4 = 24 の2ばいだよ。','8x8':'8 × 8 = 64。8 × 4 = 32 の2ばい。','7x7':'7 × 7 = 49。50 より1小さい。','6x9':'9のだんは、答えの十の位と一の位をたすと9。6 × 9 = 54（5+4=9）。','7x9':'9のだん：7 × 9 = 63。7 × 10 = 70 から7をひくと63。','8x9':'8 × 9 = 72。8 × 10 = 80 から8をひくと72。','9x9':'9 × 9 = 81。9 × 10 = 90 から9をひこう。','6x6':'6 × 6 = 36。5 × 6 = 30 に6をたす。','4x7':'4 × 7 = 28。7 × 2 = 14 の2ばい。','4x8':'4 × 8 = 32。8 × 2 = 16 の2ばい。','3x7':'3 × 7 = 21。7 × 2 = 14 に7をたす。','3x8':'3 × 8 = 24。8 × 2 = 16 に8をたす。','4x6':'4 × 6 = 24。6 × 2 = 12 の2ばい。','4x9':'4 × 9 = 36。4 × 10 = 40 から4をひく。','3x9':'3 × 9 = 27。3 × 10 = 30 から3をひく。'};
+    const memo=MEMO[pk]||(p2===9?`9のだん：${p1} × 10 = ${p1*10} から${p1}をひくと ${v}。`:`${f} = ${v}。入れかえた ${st.b} × ${st.a} も同じ答え。`);
+    const easy=[st.a,st.b].some(x=>x===1||x===2||x===5);
+    const L3={
+      first:[[`ようこそ、金の世界へ。`,`ここは${L}びょうの世界。銀とはレベルがちがうよ。`],[`金は、そんなに甘くない。`,`1回目でとれた子はいないよ。たぶんね。`],[`ふふふ、はじめての金。`,`さあ、何回目でとれるかな？`]],
+      mile:{10:[`10回目のちょうせん。`,`10回くやしい思いをした子だけが、金に近づくんだ。`],20:[`20回目！`,`ココモ、きみのしつこさはみとめるよ。でも金はまだあげない。`],30:[`30回…！`,`ここまで来たら、もう金をとるしかないね。`],50:[`50回目のちょうせん。`,`50回あきらめなかった子は、もうふつうの子じゃない。`],100:[`100回…！`,`伝説になりそうだね、${you}。`]},
+      close3:[[`あと${left}もん…！！`,`手がとどいてたのに！ココモ、ちょっとあせったよ。`],[`うわあ、あと${left}！`,`金がにげていったね。つぎはつかまえられる？`],[`ゴール前でころんだ！`,`あと${left}もん。ここが金と銀の、さいごのかべ。`]],
+      again:[[`また ${f}！`,`${again}回目だよ。ココモ、もう覚えちゃった。きみのにがては ${f}。`],[`${f}、${again}回目。`,`同じところで止まるのは、そこがきみのかべだから。こわしてみな。`],[`${f} にまたやられた！`,`ココモのメモ帳：${you}のにがて ${f}。カードで100回となえてから来てね。`],[`${f} が、きみのラスボス。`,`${again}回目のたたかい。ラスボスをたおした子が、金をとる。`]],
+      best:[[`自己ベスト ${n}！`,`でも金は81。まだ ${left}もん足りないよ。`],[`記録こうしん、${n}もん。`,`ココモ、ちょっとだけおどろいた。ちょっとだけね。`],[`ベスト ${n}、やるじゃん。`,`このまま行けば…いや、まだ言わないでおこう。`]],
+      zero:[[`1もん目で？！`,`まだスタートラインだよ、${you}。深呼吸してからおいで。`],[`えっ、もうおわり？`,`金のちょうせんは、1もん目から本番だよ。`]],
+      early:[[`たった${n}もん？`,`銀のときの${you}はどこへ行ったの？`],[`はやすぎる！`,`${n}もんで終わり。ウォーミングアップじゃないんだよ。`],[`まだ序盤だよ！`,`金はマラソン。さいしょであわてない。`]],
+      late:[[`おそい！`,`金は考えてからじゃまにあわない。目で見たしゅんかんに答えるんだ。`],[`チクタク、アウト。`,`${L}びょうは長い？短い？金の子には長いらしいよ。`],[`時間切れ。`,`九九は「計算」じゃなくて「反しゃ」になるまでやるんだ。`],[`手がとまったね。`,`金メダルの子は、まよわない。`]],
+      easy:[[`${f} で！？`,`金をねらう子が ${f} でまちがえるとは…ココモ、わらっちゃった。`],[`かんたんな九九ほど、こわい。`,`油だんたいてき。`],[`まさかの ${f}！`,`むずかしい九九は合ってるのに…これが金のわなだよ。`]],
+      next:[[`1つずれた！`,`${bad} は ${other} の答え。となりのだんにすべったね。`],[`おしい、でもダメ。`,`それは ${other}。1つ分ずれただけ…でも金は1つのずれもゆるさない。`],[`となりのへやに入った！`,`${other} = ${bad}。${f} は、その1つとなりだよ。`]],
+      swap:[[`数字が入れかわった！`,`${v} を ${bad} って。あわてると数字がひっくりかえるよ。`],[`さかさま！`,`答えはわかってたのに、指がまちがえたね。`],[`指がすべった？`,`頭は金、指は銀だったね。`]],
+      close:[[`おしい数字…`,`${v} と ${bad}。近いけど、金では「近い」はまちがいだよ。`],[`ニアミス！`,`だいたい合ってる、は金ではゼロ点。`],[`${bad}？ ざんねん、${v}。`,`ちょっとの数のずれが、金と銀を分けるんだ。`]],
+      table:[[`それは ${other} の答え！`,`頭の中の九九表で、場所をまちがえたね。`],[`よその九九がまざった！`,`${bad} は ${other}。${f} は ${v}。`],[`九九の引っこし！`,`${f} の場所に ${other} が住んでたよ。`]],
+      none:[[`それ、九九の答えにない数だよ。`,`九九表に ${bad} はないんだ。あわてたね。`],[`？？？`,`${bad} …どこから来たの、その数。`]],
+      near10:[[`あと${left}もん。`,`金はもう見えてる。あとは手をのばすだけ。`],[`おしかった…けど。`,`あと${left}もんのところに、金のかべがあるんだ。`],[`ラストスパートでつかまえた！`,`さいごの10もんは、ココモがいちばんこわい九九を出してるんだよ。`]],
+      slump:[[`ちょっとつかれた？`,`さいきん、${best}もんまでとどいてないね。休むのも作戦だよ。`],[`あせりが出てるね。`,`ゆっくり九九をとなえてから、またおいで。ココモはまってるよ。`],[`休む？つづける？`,`決めるのは${you}。どっちをえらんでも、金への道はつづいてる。`],[`今日はここまでにする？`,`ねむっている間に、頭は九九を整理してくれるんだって。明日のきみは今日より速いよ。`],[`空回りしてるかも。`,`一回ほかのゲームで遊んでから来ると、手がかるくなるよ。`]],
+      cheer:[[`金はまだまだ遠い。`,`…でも、${you}ならいつかとどくと、ココモは思ってる。`],[`くやしい？`,`くやしいなら、まだのびるってこと。`],[`ココモはしってるよ。`,`${fails}回ちょうせんした子は、もう九九のスピードが前とちがう。`],[`「できない」じゃなくて「まだ」。`,`金は、まだとれていないだけ。`],[`失敗は地図だよ。`,`どこを練習すればいいか、ちゃんと教えてくれる。`],[`むずかしいのは、のびているしょうこ。`,`かんたんなことをしても、頭は強くならないんだ。`],[`銀をとった日を思い出して。`,`あの日も${R.fails[2]?R.fails[2]+'回':'何回も'}失敗して、それでもとったよね。`]],
+      push:[[`行けると思ったのに！`,`ココモも、行けると思ってた。ほんとだよ。`],[`行けそうだったね。`,`ここまで来られたんだから、つぎはもっと先まで行ける。`],[`自分を信じて。`,`${n}もん答えた頭は、ちゃんと九九を知ってる。`],[`もう少しだったのに…`,`くやしさは、つぎのちょうせんのエネルギーだよ。`],[`いい流れだった！`,`さっきのリズムを思い出して。きみならできる。`],[`ここまで来たのはほんもの。`,`${n}もんれんぞくは、まぐれではできないよ。`],[`手がふるえた？`,`金の前ではだれでもふるえる。それでも進む子が金をとる。`],[`止まったのは1もんだけ。`,`${n}もんは合ってた。そっちを数えよう。`],[`金の門が見えてたよ。`,`つぎは、その門をくぐろう。`],[`あきらめない子が、さいごに勝つ。`,`ココモは${you}がゴールする日を、ちょっと楽しみにしてる。`],[`さっきの${you}、かっこよかった。`,`あとは、さいごまで走りきるだけ。`],[`深呼吸。`,`あせらなければ、きみはもっと行ける。`],[`ドキドキした？`,`それは、本気だったしょうこ。`],[`考えすぎないで。`,`九九は頭より先に、指が知ってる。リズムで行こう。`],[`${n}もん、一度もまちがえなかった。`,`それができる子は、もう金の入り口に立ってる。`],[`今の${n}もんは消えないよ。`,`きみの頭にちゃんとのこってる。つぎはそこからスタート。`],[`金メダルの子も、ここで何回も止まった。`,`止まった数だけ、つよくなるんだ。`],[`あと${left}もん分の力は、もうきみの中にある。`,`あとは、さいごまで出しきるだけ。`],[`本番に強い子になろう。`,`さいごの1もんまで、さいしょの1もんと同じ気持ちで。`],[`集中、きれちゃった？`,`つぎは、40もんをこえたら一回だけ深く息をしてみて。`]],
+      prog:[[`前より${gain}もん先まで来た！`,`のびてる。数字はうそをつかないよ。`],[`道のりの${pct}%まで来た。`,`のこりは${left}もん。さいしょのころのきみより、ずっと近い。`],[`さいきんの平きんは${Math.round(avg5)}もん。`,`さいしょのころとくらべてごらん。ちゃんと上がってるよ。`],[`ベストは${best}もん。`,`金まで、あと${81-best}もん分。1回1回、ちぢまってる。`]],
+      tip:[[`${f}、作戦を立てよう。`,`${memo}`],[`にがてを1つ、つぶそう。`,`${memo}`],[`つぎのための、ひみつのコツ。`,`${memo}`]],
+      last:[`行けると思ったのに…`,`あと少しだった。`,`自分を信じて。`,`金は、もうそこにある。`,`つぎは、行ける。`,`…おしい。`,`ここまで来たきみなら。`,`もう1回。`,`ゴールは見えてる。`,`まだ終わりじゃない。`,`くやしいね。でも、近い。`,`金の手ざわり、感じた？`,`あとちょっと、だったね。`,`ここまで来たことが、すごい。`,`もう、手がとどく。`,`きみは、もう金の近くにいる。`,`つぎのきみは、もっと強い。`,`のこり${left}もん。それだけ。`,`ココモ、本気であせったよ。`,`ゴールが、きみをまってる。`,`ふるえるほど、本気だったね。`,`あきらめるには、近すぎる。`,`深呼吸して、もう一度。`,`金は、にげない。`,`きみなら、とどく。`,`今日いちばん、かがやいてた。`,`この${n}もんは、ほんもの。`,`くやしさは、金の材料。`,`ゴールテープ、見えてたよ。`,`さいごの1歩、つぎにとっておこう。`],
+      tease:[[`金？まだまだだね。`,`銀で満足してもいいんだよ？ふふっ。`],[`金はいちばんの子だけ。`,`きみはいちばん？それとも2番？`],[`ココモの勝ち！`,`金メダルはココモが守ってるよ。うばえるものならうばってみな。`],[`金メダルはまだまだ遠い。`,`${fails}回目のちょうせんも、ココモの勝ち。`],[`ざんねーん！`,`金のゴールは、きみが思っているより遠いよ。`],[`ふふん。`,`ここまで来られる子は少ない。でも金をとる子はもっと少ない。`]]
+    };
+    let c;
+    if(left<=10&&fails>1){list=[[rot(L3.last),'']];}else{
+    if(fails===1)c=rot(L3.first);
+    else if(L3.mile[fails])c=L3.mile[fails];
+    else if(left<=3)c=rot(L3.close3);
+    else if(nb&&n>0)c=rot(L3.best);
+    else if(n>=41&&fails%4!==0)c=fails%4===2&&gain>0?rot(L3.prog):fails%4===3&&!late?rot(L3.tip):rot(L3.push,fails>>1);
+    else if(again>=2&&!easy)c=again>=3&&fails%2?rot(L3.tip):rot(L3.again);
+    else if(gain>=10&&fails>3)c=rot(L3.prog);
+    else if(n===0)c=rot(L3.zero);
+    else if(n<10)c=rot(L3.early);
+    else if(slump)c=rot(L3.slump);
+    else if(fails%5===0)c=rot(L3.cheer);
+    else if(easy&&!late)c=rot(L3.easy);
+    else if(late)c=rot(L3.late);
+    else if(kind&&fails%2===0)c=rot(L3[kind]);
+    else if(left<=10)c=rot(L3.near10);
+    else c=rot(L3.tease);
+    list=[[c[0],why+'<br>'+c[1]]];}
+  }
+  let k=list.filter(x=>x[0]!==lastTaunt);if(!k.length)k=list;const c=k[Math.floor(Math.random()*k.length)];lastTaunt=c[0];big=c[0];sub=c[1];
+  const o=document.createElement('div');o.className='tnt t'+t;o.style.setProperty('--mc',MC[t]);
+  const pet=$('bird').outerHTML.replace(/\sid="bird"/,'').replace(/class="[^"]*"/,'class="tbird"');
+  o.innerHTML=`<div class="tfly">${pet}${t===3?`<div class="tcrown">${crown()}</div>`:''}</div><div class="tsay"><p class="tbig">${big}</p><p class="tsub">${sub}</p><p class="tscore">${n} / ${g}${nb&&n>0?' · 自己ベスト！':''}</p></div><p class="ttap">タップしてつづける</p>`;
+  document.body.appendChild(o);
+  if(t===1){SFX.up();for(let i=0;i<3;i++)setTimeout(()=>o.isConnected&&burst(20+Math.random()*60,15+Math.random()*30,20),500+i*450);}
+  else if(t===2)SFX.laugh();else SFX.low();
+  let can=false;setTimeout(()=>{can=true;o.classList.add('ready');},1300);
+  const close=()=>{if(!o.isConnected)return;o.classList.add('bye');setTimeout(()=>o.remove(),450);};
+  o.addEventListener('click',()=>{if(can)close();});
+  setTimeout(close,9000);
+}
+
+function correct(){
+  const k=key(st.a,st.b);if(R.weak[k])R.weak[k]=Math.max(0,R.weak[k]-1);
+  st.n++;
+  if(st.n>=TIERS[st.t].goal){clearTimeout(timerT);if(st.t>R.medal)R.medal=st.t;R.bests[st.t]=TIERS[st.t].goal;save();if(st.t===3&&!R.goldDate)R.goldDate=new Date().toISOString().slice(0,10);save();R.fails[st.t]=0;st.ph='win';render();celebrate(st.t);return;}
+  /* a word only sometimes: halfway, 10 more, last one, or a very fast answer (not every time) */
+  const dt=(performance.now()-st.t0)/1000,L=TIERS[st.t].limit(st.n-1)||6,c=T.cheer(st.t,st.n);
+  let w=c;if(!w&&dt<Math.min(1.6,L*.35)&&st.n-(st.fastAt||-9)>=5){w=T.fast[Math.floor(Math.random()*T.fast.length)];st.fastAt=st.n;}
+  st.say=w||'';st.sayAt=performance.now();sfx(w?'fanS':'good');if(window.KK&&st.t<3)KK.tryPop();ask();
+}
+
+/* ---------- drawing ---------- */
+const SAYMS=1600;
+function countHtml(){return st.say&&performance.now()-st.sayAt<SAYMS?`<span class="word">${st.say}</span>`:'';}
+let wordT=0;
+function flashWord(){clearTimeout(wordT);if(!st.say)return;const left=SAYMS-(performance.now()-st.sayAt);if(left<=0){st.say='';return;}
+  wordT=setTimeout(()=>{st.say='';const e=$('cnt');if(e&&st.ph==='play')e.innerHTML=countHtml();},left);}
+function rider(){return`<svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="16" cy="18" rx="11" ry="8" fill="#1f2430"/><circle cx="25" cy="12" r="7" fill="#1f2430"/><path d="M30 10L40 13L30 15Z" fill="#f2c14e"/><path d="M22 6C24 1 30 1 32 5Z" fill="#f2c14e"/><circle cx="27" cy="11" r="1.8" fill="#fff"/><path d="M6 18L0 24L8 22Z" fill="#f4f4f4"/></svg>`;}
+function clock(L){return`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="30" fill="#fff" stroke="#2a9d8f" stroke-width="6"/><rect x="34" y="4" width="12" height="8" rx="3" fill="#2a9d8f"/><path d="M40 44V24" stroke="#273449" stroke-width="5" stroke-linecap="round"/><path d="M40 44L54 52" stroke="#e63946" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="44" r="4" fill="#273449"/></svg>`;}
+function medalSvg(m,dim){
+  const c=dim?'#d6e6f5':MC[m];
+  return`<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 2h10l6 20h-10zM42 2h-10l-6 20h10z" fill="${dim?'#d6e6f5':'#c8102e'}"/><circle cx="30" cy="38" r="18" fill="${c}" stroke="${dim?'#c4d4e4':'rgba(0,0,0,.2)'}" stroke-width="2"/><circle cx="30" cy="38" r="12" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/></svg>`;
+}
+function track(n,g,t){
+  const W=340,H=40,x=v=>16+(W-32)*v/g;
+  let o=`<svg viewBox="0 0 ${W} ${H}" aria-label="${g}もん中 ${n}もん"><rect x="16" y="18" width="${W-32}" height="8" rx="4" fill="#bfe3dc"/><rect x="16" y="18" width="${x(Math.min(n,g))-16}" height="8" rx="4" fill="#2a9d8f"/><circle cx="${x(g)}" cy="22" r="13" fill="${n>=g?MC[t]:'#fff'}" stroke="${MC[t]}" stroke-width="3"/><text x="${x(g)}" y="27" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="11" fill="${n>=g?'#fff':'#62708a'}">${g}</text>`;
+  const b=R.bests[t];if(b&&b<g)o+=`<path d="M${x(b)} 6v8" stroke="#c8102e" stroke-width="2"/><text x="${x(b)}" y="5" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="8" fill="#c8102e">ベスト</text>`;
+  return o+'</svg>';
+}
+const hearts=()=>`<div class="hrow">${st.t===1?`<span class="hearts" aria-label="ハート${st.lives}つ">${[0,1,2].map(i=>`<span class="${i<st.lives?'on':''}">♥</span>`).join('')}</span>`:''}<span class="num"><b>${st.n}</b> / ${TIERS[st.t].goal}</span></div>`;
+function dots(a,b){
+  const g=10;let o=`<svg viewBox="-2 -2 ${a*g+4} ${b*g+4}" aria-hidden="true">`;
+  for(let r=0;r<b;r++)for(let c=0;c<a;c++)o+=`<circle cx="${c*g+5}" cy="${r*g+5}" r="3.6" fill="${r===b-1?'#ffb703':'#ff7a59'}"/>`;
+  return o+'</svg>';
+}
+function stage(fresh){
+  const el=$('stage');
+  if(st.ph==='menu'){
+    el.innerHTML=`<div class="tiers">${[1,2,3].map(t=>{const open=t===1||R.medal>=t-1,done=R.medal>=t;
+      return`<button class="tier${open?'':' locked'}" data-tier="${t}" ${open?'':'aria-disabled="true"'} style="--mc:${MC[t]}">${medalSvg(t,!done)}<span class="tx"><b>${MN[t]}</b><small>${open?T.rule[t-1]:T.locked(t)}</small><small class="prize">${T.prize[t-1]}</small></span><span class="st">${done?'✓ '+T.passed:open?(R.bests[t]?T.best(R.bests[t]):''):'🔒'}</span></button>`;}).join('')}</div>`;
+    return;}
+  const g=TIERS[st.t].goal,L=TIERS[st.t].limit(st.n);
+  if(st.ph==='play'){
+    el.innerHTML=`<div class="track">${track(st.n,g,st.t)}</div>${hearts()}<div class="qcard">${st.a} × ${st.b} = <span class="box on">${st.input||'&nbsp;'}</span></div>${L?`<div class="tbar" aria-hidden="true"><div class="fill" id="bar"><span class="rider">${rider()}</span></div></div>`:''}<div class="count" id="cnt">${countHtml()}</div>`;
+    flashWord();
+    if(L){const bar=$('bar'),gone=fresh?0:Math.min(L,(performance.now()-st.t0)/1000);bar.style.animationDuration=L+'s';bar.style.animationDelay=(-gone)+'s';}
+    return;}
+  if(st.ph==='rest'){el.innerHTML=`<div class="track">${track(st.n,g,st.t)}</div><div class="rest"><p class="rt">${T.restTop(st.restFirst)}</p><div class="rc">${clock()}<b>${T.restBig(st.restL)}</b></div><div class="cd pop" id="cd">${st.cd||T.goNow}</div></div>`;return;}
+  if(st.ph==='oops'||st.ph==='over'){
+    el.innerHTML=`<div class="track">${track(st.n,g,st.t)}</div>${hearts()}<div class="qcard shake">${st.a} × ${st.b} = <span class="box good" style="color:#2fa86b">${st.a*st.b}</span></div><div class="miss">${dots(st.a,st.b)}<p>${T.link(st.a,st.b)}</p></div>`;return;}
+  if(st.ph==='win'){el.innerHTML=`<div class="track">${track(g,g,st.t)}</div><div class="bigmedal">${medalSvg(st.t)}</div><div class="count" style="font-size:26px">${T.win(st.t)}</div>`;}
+}
+function panel(){
+  const el=$('panel');
+  if(st.ph==='over'){const nb=st.n>st.startBest;el.innerHTML=`<div class="info"><p class="row">${T.result(st.n,TIERS[st.t].goal,nb)}</p><p style="color:var(--soft);font-size:15px">${T.back}</p></div>`;return;}
+  if(st.ph==='win'){el.innerHTML=st.t===3?cert():`<div class="sum"><p class="big">${T.win(st.t)}</p><p>${T.open(st.t)}</p></div>`;return;}
+  el.innerHTML='';
+}
+function render(fresh){
+  const f=`${st.a} × ${st.b}`;
+  $('task').innerHTML=st.ph==='menu'?T.home:st.ph==='rest'?T.rest(st.restL,st.restFirst):st.ph==='play'?T.play(st.t,st.n):st.ph==='oops'?T.heart(f,st.a*st.b,st.lives):st.ph==='over'?T.over(f,st.a*st.b,st.why==='late'?T.late:T.wrong):T.win(st.t);
+  $('msg').innerHTML='';
+  stage(fresh);panel();
+  const a=$('acts');let h='';
+  if(st.ph==='oops')h=`<button class="btn main" id="cont">${T.go}</button>`;
+  else if(st.ph==='over')h=`<button class="btn main" data-tier="${st.t}">${T.again}</button><button class="btn" id="menu">${T.menu}</button>`;
+  else if(st.ph==='win')h=(st.t<3?`<button class="btn main" data-tier="${st.t+1}">${T.next(st.t)}</button>`:'')+`<button class="btn" id="menu">${T.menu}</button>`;
+  a.innerHTML=h;a.classList.toggle('wait',!h);
+  $('keys').classList.toggle('hide',st.ph!=='play');
+  const say=$('task').textContent;
+  if(say!==lastSay&&!calm){lastSay=say;const b=$('bird');b.classList.add('talking');clearTimeout(talkT);talkT=setTimeout(()=>b.classList.remove('talking'),1400);}
+}
+const pname=()=>{const p=window.KK&&KK.player();return p?p.name.replace(/[<>&"]/g,''):'';};
+function cert(){const d=R.goldDate?new Date(R.goldDate+'T12:00:00').toLocaleDateString('ja-JP',{day:'numeric',month:'long',year:'numeric'}):'';
+  return`<div class="cert"><div class="crown">${crown()}</div><p class="ct">${T.champ}</p><p class="cn">${pname()||'チャンピオン'}</p><p class="cd">81もんれんぞくせいかい · ${d}</p></div>`;}
+function crown(){return`<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34L8 8L22 22L32 4L42 22L56 8L60 34Z" fill="#ffb703" stroke="#b47b00" stroke-width="2"/><circle cx="32" cy="4" r="3.5" fill="#e63946"/><circle cx="8" cy="8" r="3" fill="#4aa3df"/><circle cx="56" cy="8" r="3" fill="#2fa86b"/><rect x="4" y="31" width="56" height="7" rx="2" fill="#e0a100"/></svg>`;}
+/* flying birds for the party */
+function flyer(kind,i){
+  const B={kokomo:['#1f2430','#f2c14e','#f4f4f4'],paradise:['#ffb703','#e85d04','#ffe8a3'],parrot:['#2fa86b','#e63946','#4aa3df']}[kind];
+  return`<svg viewBox="0 0 80 50" aria-hidden="true"><g class="wing"><path d="M30 24C24 6 12 2 4 6C14 10 20 18 26 26Z" fill="${B[0]}" opacity=".9"/></g><ellipse cx="38" cy="28" rx="16" ry="10" fill="${B[0]}"/><path d="M22 28C12 30 6 38 2 44C12 40 18 36 24 32Z" fill="${B[2]}"/><circle cx="54" cy="22" r="8" fill="${B[0]}"/><path d="M60 20L76 24L60 27Z" fill="${B[1]}"/><circle cx="56" cy="20" r="2" fill="#fff"/><circle cx="56.5" cy="20" r="1.1" fill="#273449"/>${kind==='paradise'?'<path d="M24 30C14 44 8 48 0 50M26 32C18 46 14 50 8 50" stroke="#e85d04" stroke-width="2" fill="none"/>':''}<g class="wing w2"><path d="M40 24C40 8 50 2 58 4C50 10 46 18 44 26Z" fill="${B[0]}"/></g></svg>`;
+}
+function celebrate(m){
+  sfx(m===3?'gold':m===2?'silver':'fan');
+  const o=document.createElement('div');o.className='party p'+m;o.style.setProperty('--mc',MC[m]);
+  const kinds=m===1?['kokomo','kokomo','kokomo']:m===2?['kokomo','paradise','kokomo','paradise','parrot']:['kokomo','paradise','parrot','paradise','kokomo','parrot','paradise','kokomo'];
+  const birds=kinds.map((k,i)=>`<div class="flyx" style="top:${8+((i*37)%70)}%;animation-duration:${3.2+(i%3)*0.9}s;animation-delay:${i*.35}s;${i%2?'animation-direction:reverse;':''}"><div class="flyy" style="animation-delay:${i*.2}s"><div style="${i%2?'transform:scaleX(-1)':''}">${flyer(k,i)}</div></div></div>`).join('');
+  o.innerHTML=`${m>1?'<div class="rays"></div>':''}${birds}<div class="pbox">${m===3?`<div class="crown big">${crown()}</div>`:''}<div class="pm">${medalSvg(m)}</div><p class="pt">${MN[m]} medal!</p>${pname()?`<p class="pn">${pname()}</p>`:''}${m===3?`<p class="pc">${T.champ}</p>`:''}<p class="tap">${T.tapgo}</p></div>`;
+  document.body.appendChild(o);
+  const boom=()=>{if(!o.isConnected)return;const x=10+Math.random()*80,y=10+Math.random()*50;burst(x,y,m===3?36:24);};
+  const n=m===1?3:m===2?8:16;for(let i=0;i<n;i++)setTimeout(boom,300+i*(m===3?380:500));
+  cheer(40);
+  let can=false;setTimeout(()=>{can=true;o.classList.add('ready');},1600);
+  o.addEventListener('click',()=>{if(can){o.remove();}});
+  if(m===1)setTimeout(()=>o.isConnected&&o.remove(),7000);
+}
+function burst(x,y,n){
+  if(calm)return;const fx=$('fx'),cols=['#ff7a59','#ffb703','#2fa86b','#4aa3df','#e63946','#fff'];
+  for(let i=0;i<n;i++){const e=document.createElement('i'),a=i/n*Math.PI*2,d=70+Math.random()*90;
+    e.style.left=x+'vw';e.style.top=y+'vh';e.style.background=cols[i%6];e.style.borderRadius='50%';e.style.width=e.style.height='8px';
+    e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',Math.sin(a)*d+'px');e.style.setProperty('--r','0deg');e.style.zIndex=30;
+    fx.appendChild(e);setTimeout(()=>e.remove(),1300);}
+  sfx('boom');
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.style.setProperty('--mc',MC[m]);t.innerHTML=medalSvg(m)+`${MN[m]} medal!`;document.body.appendChild(t);setTimeout(()=>t.remove(),1900);}
+function ok(){if(st.ph!=='play'||st.input==='')return;if(+st.input===st.a*st.b)correct();else miss('wrong');}
+function press(k){
+  if(st.ph!=='play'||st.judging)return;
+  if(k==='OK')return ok();
+  sfx('tap');
+  if(k==='⌫')st.input=st.input.slice(0,-1);else if(st.input.length<2)st.input=(st.input==='0'?'':st.input)+k;
+  stage(false);
+  /* no need to press OK: when enough digits are typed, the answer is checked */
+  if(k!=='⌫'&&st.input.length>=String(st.a*st.b).length){st.judging=true;const tok=st;setTimeout(()=>{if(st!==tok)return;st.judging=false;ok();},160);}
+}
+
+/* ---------- sound & cheer ---------- */
+let ac=null,soundOn=true;
+try{soundOn=localStorage.getItem('btt-sound')!=='off'}catch(e){}
+function audio(){if(!soundOn)return null;try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){return null;}return ac;}
+function tone(f,t0,d,type,v,f2){const a=audio();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v||.18,t+.015);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.05);}
+const SFX={
+  up:()=>{[392,494,587,784,988].forEach((f,i)=>tone(f,i*.09,.2,'triangle',.13));},
+  laugh:()=>{[660,560,660,560,660,520].forEach((f,i)=>tone(f,.2+i*.13,.11,'square',.05));},
+  low:()=>{tone(220,0,.6,'sine',.14,150);tone(165,.5,.9,'sine',.12,110);},
+  tap:()=>tone(880,0,.05,'triangle',.05),
+  good:()=>{tone(988,0,.08,'triangle',.14);tone(1319,.06,.12,'triangle',.14);},
+  try:()=>{tone(392,0,.16,'sine',.12);tone(330,.14,.24,'sine',.12);tone(262,.3,.3,'sine',.12);},
+  pop:()=>tone(420,0,.12,'sine',.16,900),
+  fanS:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,i*.07,.16,'triangle',.15));},
+  tick:()=>tone(1200,0,.08,'square',.06),
+  boom:()=>{tone(180,0,.25,'sine',.12,60);tone(1400,.05,.3,'triangle',.04,700);},
+  silver:()=>{[523,659,784,1047,1319,1047,1319,1568].forEach((f,i)=>tone(f,i*.12,.26,'triangle',.16));},
+  gold:()=>{[[523,0],[523,.15],[523,.3],[659,.45],[784,.75],[659,1.05],[784,1.2],[1047,1.5],[1319,1.8],[1568,2.1]].forEach(([f,t])=>{tone(f,t,.35,'triangle',.17);tone(f/2,t,.35,'sine',.08);});},
+  fan:()=>{[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.22,'triangle',.16));}
+};
+function sfx(n){if(soundOn&&SFX[n])SFX[n]();}
+function sndIcon(){const b=$('snd');b.setAttribute('aria-pressed',soundOn);b.setAttribute('aria-label',soundOn?'音あり':'音なし');b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--soft)"/>${soundOn?'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l5 6M21 9l-5 6" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/>'}</svg>`;}
+function cheer(n){
+  if(calm)return;
+  const fx=$('fx'),bird=$('bird').getBoundingClientRect(),cols=['#ff7a59','#ffb703','#2fa86b','#4aa3df','#c8102e'];
+  for(let i=0;i<n;i++){
+    const e=document.createElement('i'),a=Math.random()*Math.PI*2,d=60+Math.random()*(n>12?220:110);
+    e.style.left=(bird.left+bird.width*.6)+'px';e.style.top=(bird.top+bird.height*.4)+'px';
+    e.style.background=cols[i%5];if(i%3===0)e.style.borderRadius='50%';
+    e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',(Math.sin(a)*d-40)+'px');e.style.setProperty('--r',(Math.random()*540-270)+'deg');
+    fx.appendChild(e);setTimeout(()=>e.remove(),1300);
+  }
+  const b=$('bird');b.classList.remove('happy');void b.getBoundingClientRect();b.classList.add('happy');
+}
+
+/* phone layout: 1 2 3 / 4 5 6 / 7 8 9 / _ 0 ⌫ */
+$('keys').innerHTML=['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button class="key" data-k="${k}" aria-label="${k==='⌫'?'delete':k}">${k}</button>`:'<span></span>').join('');
+$('keys').addEventListener('click',e=>{const b=e.target.closest('.key');if(b)press(b.dataset.k);});
+function pickTier(e){const b=e.target.closest('[data-tier]');if(!b)return false;const t=+b.dataset.tier;if(t===1||R.medal>=t-1)start(t);else sfx('try');return true;}
+$('stage').addEventListener('click',pickTier);
+$('acts').addEventListener('click',e=>{if(pickTier(e))return;if(e.target.closest('#cont')){ask();}else if(e.target.closest('#menu')){clearTimeout(restT);clearTimeout(timerT);st={ph:'menu'};render();}});
+document.addEventListener('keydown',e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace')press('⌫');else if(e.key==='Enter')press('OK');});
+$('snd').addEventListener('click',()=>{soundOn=!soundOn;try{localStorage.setItem('btt-sound',soundOn?'on':'off')}catch(e){}sndIcon();if(soundOn)sfx('pop');});
+sndIcon();
+render();
+/* debug: jump close to the end of a run to test the medal scenes */
+if(window.KK&&KK.dbgAdd)KK.dbgAdd('ラスト2もんへジャンプ',()=>{if(st.ph==='play'||st.ph==='rest'){st.n=TIERS[st.t].goal-2;st.lastL=TIERS[st.t].limit(st.n);render();}});
+}
+</script>
+</body>
+</html>
