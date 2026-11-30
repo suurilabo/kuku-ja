@@ -156,21 +156,7 @@ h1,.note{display:none}
   <div class="grid">
     <div>
       <div class="talk">
-        <svg class="bird" id="bird" viewBox="0 0 80 80" aria-hidden="true">
-          <g class="body">
-            <path d="M18 52C6 62 4 74 10 78C12 70 18 64 26 60Z" fill="#e85d04"/>
-            <path d="M22 56C16 70 20 78 26 79C24 70 28 64 32 60Z" fill="#ff7a59"/>
-            <ellipse cx="42" cy="50" rx="22" ry="20" fill="#ffb703"/>
-            <ellipse cx="46" cy="56" rx="13" ry="11" fill="#ffe8a3"/>
-            <path d="M30 46C34 36 46 40 44 50C38 52 32 50 30 46Z" fill="#f28c00"/>
-            <circle cx="50" cy="28" r="16" fill="#ffb703"/>
-            <path d="M46 13C44 6 48 3 50 4C50 8 50 10 49 13ZM52 12C53 5 58 4 59 6C57 9 55 11 53 13ZM43 15C38 9 40 6 42 6C44 9 45 12 45 15Z" fill="#e85d04"/>
-            <circle cx="55" cy="26" r="5.5" fill="#273449"/>
-            <circle cx="57" cy="24" r="1.8" fill="#fff"/>
-            <path d="M63 28L77 33L63 34Z" fill="#f28c00"/><path class="jaw" d="M63 34L74 34.5L63 39Z" fill="#e07800"/>
-            <circle cx="48" cy="34" r="3.5" fill="#ff8fa3" opacity=".7"/>
-          </g>
-        </svg>
+        <svg class="bird kang" id="bird" viewBox="0 0 80 80" aria-hidden="true"><g class="body"><ellipse cx="40" cy="76" rx="20" ry="3.5" fill="#000" opacity=".08"/><path d="M36 72V60M46 72V60" stroke="#3a3a3a" stroke-width="2.4"/><path d="M32 74h6M42 74h6" stroke="#3a3a3a" stroke-width="2" stroke-linecap="round"/><ellipse cx="40" cy="52" rx="20" ry="12" fill="#fff" stroke="#e3e7ec" stroke-width="1.5"/><path d="M20 50Q10 60 16 66Q24 62 30 56Z" fill="#273449"/><path d="M48 44Q52 30 50 22" stroke="#273449" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="50" cy="20" r="8" fill="#273449"/><path d="M46 13Q50 9 54 13Q50 15 46 13Z" fill="#e63946"/><path d="M55 18L74 22L55 22Z" fill="#c9b88a"/><path class="jaw" d="M55 22L71 23L55 25Z" fill="#a89766"/><circle cx="51" cy="18" r="2.4" fill="#fff"/><circle cx="51.6" cy="18" r="1.4" fill="#273449"/><circle cx="46" cy="23" r="2.4" fill="#ff8fa3" opacity=".6"/></g></svg>
         <div class="bubble" aria-live="polite"><button class="snd" id="snd" aria-label="音あり" aria-pressed="true"></button><p class="q" id="task"></p><p class="m" id="msg"></p></div>
       </div>
       <div class="fig"><svg id="scene" role="img"></svg></div>
@@ -188,15 +174,15 @@ h1,.note{display:none}
 <script>
 {
 const SC={
-  2:{one:'1台のゴンドラに',item:'子ども',u:'人',verb:'のっています',gw:'ゴンドラ',gu:'台'},
-  5:{one:'1まいのおさらに',item:'おにぎり',u:'こ',verb:'のっています',gw:'おさら',gu:'まい'},
-  3:{one:'1台の三りん車に',item:'タイヤ',u:'こ',verb:'ついています',gw:'三りん車',gu:'台'},
-  4:{one:'1台の自どう車に',item:'タイヤ',u:'こ',verb:'ついています',gw:'自どう車',gu:'台'},
-  6:{one:'1パックに',item:'チーズ',u:'こ',verb:'入っています',gw:'パック',gu:'パック'},
+  2:{one:'1組に',item:'さくらんぼ',u:'こ',verb:'ついています',gw:'組',gu:'組'},
+  5:{one:'1まいのトレーに',item:'おにぎり',u:'こ',verb:'のっています',gw:'トレー',gu:'まい'},
+  3:{one:'1さらに',item:'たこやき',u:'こ',verb:'のっています',gw:'さら',gu:'さら'},
+  4:{one:'リレーは1チームに',item:'せん手',u:'人',verb:'います',gw:'チーム',gu:'チーム'},
+  6:{one:'給食の1ケースに',item:'牛乳',u:'本',verb:'入っています',gw:'ケース',gu:'つ'},
   7:{one:'1はこに',item:'えんぴつ',u:'本',verb:'入っています',gw:'はこ',gu:'はこ'},
-  8:{one:'1人に',item:'色紙',u:'まい',verb:'くばります',gw:'子ども',gu:'人'},
-  9:{one:'やきゅうは1チームに',item:'せん手',u:'人',verb:'います',gw:'チーム',gu:'つ'},
-  1:{one:'1人に',item:'ケーキ',u:'こ',verb:'くばります',gw:'ケーキをもらう人',gu:'人'}
+  8:{one:'1人に',item:'色紙',u:'まい',verb:'あります',gw:'子ども',gu:'人'},
+  9:{one:'1まいの板チョコに',item:'ブロック',u:'こ',verb:'あります',gw:'板チョコ',gu:'まい'},
+  1:{one:'1人に',item:'ボール',u:'こ',verb:'あります',gw:'子ども',gu:'人'}
 };
 const ORDER=[5,2,3,4,6,7,8,9,1];
 const PRAISE=['すごい！','よくできたね！','すばらしい！','せいかい！','やったね！','よく数えたね！'];
@@ -229,8 +215,8 @@ function start(c){
   sceneKey='';render();
 }
 const S=()=>SC[st.c];
-const KIND={2:'gondola',5:'plate',3:'trike',4:'car',6:'cheese',7:'pens',8:'paper',9:'team',1:'cake'};
-const BG={gondola:'#dff1ff',plate:'#fdeedd',trike:'#e2f2ff',car:'#bfe3a8',cheese:'#eef3f7',pens:'#f6e2c4',paper:'#f3f5ff',team:'#e3f5da',cake:'#fdebf1'};
+const KIND={2:'cherry',5:'tray',3:'tako',4:'relay',6:'milk',7:'pens',8:'paper',9:'choco',1:'ball'};
+const BG={cherry:'#fdeff2',tray:'#fdeedd',tako:'#fdf1e4',relay:'#e3f5da',choco:'#fdebf1',ball:'#e3f5da',shoes:'#f4efe6',dango:'#fdf1e4',milk:'#eaf4fb',gondola:'#dff1ff',plate:'#fdeedd',trike:'#e2f2ff',car:'#bfe3a8',cheese:'#eef3f7',pens:'#f6e2c4',paper:'#f3f5ff',team:'#e3f5da',cake:'#fdebf1'};
 const GROUND={trike:'#e9d8b4',car:'#cfd7df'};
 const IDLE={gondola:'sway',trike:'bob',car:'bob',team:'',paper:'bob'};
 let lastSay='',talkT=0;
@@ -258,8 +244,17 @@ function size(kind,c){
   if(kind==='trike')return[156,112];
   if(kind==='car')return[156,100];
   if(kind==='cheese')return[46,c*28+18];
+  if(kind==='milk')return[50,c*40+10];
+  if(kind==='tray')return[52,c*40+14];
+  if(kind==='cherry')return[44,104];
+  if(kind==='tako')return[48,c*36+20];
+  if(kind==='relay')return[56,c*58+10];
+  if(kind==='choco')return[48,c*26+8];
+  if(kind==='ball')return[60,70];
+  if(kind==='shoes')return[104,70];
+  if(kind==='dango')return[46,c*32+52];
   if(kind==='pens')return[66,c*26+28];
-  if(kind==='paper')return[54,c*28+40];
+  if(kind==='paper')return[54,c*28+16];
   if(kind==='team')return[50,c*54+12];
   return[96,66];
 }
@@ -288,12 +283,52 @@ function group(kind,x,y,w,h,c,g){
   }else if(kind==='cheese'){
     s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#f1f9ff" stroke="#b9daef" stroke-width="2"/><rect x="${x+5}" y="${y+5}" width="5" height="${h-10}" rx="2.5" fill="#fff" opacity=".8"/>`;
     for(let i=0;i<c;i++){const a=cx,b=y+23+i*28;s+=`<path d="M${fx(a-12)} ${fx(b+10)}Q${fx(a-12)} ${fx(b+13)} ${fx(a-9)} ${fx(b+13)}H${fx(a+11)}Q${fx(a+13)} ${fx(b+13)} ${fx(a+13)} ${fx(b+10)}V${fx(b-8)}Q${fx(a+13)} ${fx(b-12)} ${fx(a+9)} ${fx(b-10)}Z" fill="#ffd54a" stroke="#e8b400" stroke-width="1.5" stroke-linejoin="round"/><path d="M${fx(a+13)} ${fx(b+10)}V${fx(b-8)}" stroke="#f0a500" stroke-width="3" stroke-linecap="round"/><circle cx="${fx(a+3)}" cy="${fx(b+5)}" r="3" fill="#f2bd1c"/><circle cx="${fx(a+7)}" cy="${fx(b-3)}" r="2" fill="#f2bd1c"/>`;}
+  }else if(kind==='shoes'){
+    /* one cubby of the school shoe rack with a pair of uwabaki */
+    const TOE=['#2f6fde','#e63946','#2fa86b','#f4b400'][g%4];
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#c8a27a"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="${h-12}" rx="3" fill="#8a6a4a"/><rect x="${x+6}" y="${y+h-14}" width="${w-12}" height="8" fill="#a8845e"/>`;
+    [x+12,x+w/2+2].forEach(a=>{const b=y+16,sw=w/2-14;s+=`<path d="M${fx(a)} ${fx(b+30)}V${fx(b+10)}Q${fx(a)} ${fx(b)} ${fx(a+sw*.35)} ${fx(b)}H${fx(a+sw*.55)}Q${fx(a+sw)} ${fx(b+6)} ${fx(a+sw)} ${fx(b+20)}V${fx(b+30)}Z" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><path d="M${fx(a+sw*.55)} ${fx(b)}Q${fx(a+sw)} ${fx(b+6)} ${fx(a+sw)} ${fx(b+20)}V${fx(b+30)}H${fx(a+sw*.6)}V${fx(b+12)}Z" fill="${TOE}"/><path d="M${fx(a)} ${fx(b+30)}H${fx(a+sw)}" stroke="${TOE}" stroke-width="4"/><rect x="${fx(a+4)}" y="${fx(b+8)}" width="${fx(sw*.3)}" height="7" rx="2" fill="#f2f2f2" stroke="#d7dbe2"/>`;});
+  }else if(kind==='dango'){
+    /* hanami dango: c balls on one stick, pink / white / green */
+    const DC=['#ffb7c5','#fffaf0','#9ccc65'];
+    s+=`<rect x="${fx(cx-2)}" y="${y}" width="4" height="${h}" rx="2" fill="#d9b382"/>`;
+    for(let i=0;i<c;i++){const b=y+18+i*32;s+=`<circle cx="${fx(cx)}" cy="${b}" r="15" fill="${DC[i%3]}" stroke="#e2d2bd" stroke-width="1.5"/><ellipse cx="${fx(cx-5)}" cy="${b-6}" rx="4" ry="2.5" fill="#fff" opacity=".7"/>`;}
+  }else if(kind==='milk'){
+    /* school lunch milk crate, one column, a little gap between cartons */
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#ffd54a" stroke="#e8b400" stroke-width="2"/><rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" rx="5" fill="#fff6cc"/>`;
+    for(let i=0;i<c;i++){const a=cx,b=y+26+i*40;s+=`<path d="M${fx(a-12)} ${fx(b+13)}V${fx(b-6)}L${fx(a-6)} ${fx(b-13)}H${fx(a+6)}L${fx(a+12)} ${fx(b-6)}V${fx(b+13)}Z" fill="#fff" stroke="#9cc0da" stroke-width="1.6"/><rect x="${fx(a-12)}" y="${fx(b-1)}" width="24" height="8" fill="#2f6fde"/><path d="M${fx(a-6)} ${fx(b-13)}H${fx(a+6)}" stroke="#2f6fde" stroke-width="2.4"/>`;
+      if(i<c-1)s+=`<path d="M${x+6} ${fx(b+20)}H${x+w-6}" stroke="#e8c84a" stroke-width="1.5" stroke-dasharray="3 3"/>`;}
+  }else if(kind==='tray'){
+    /* the same onigiri, c of them on one long tray */
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#7fb7e0"/><rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" rx="9" fill="#e8f3fb"/>`;
+    for(let i=0;i<c;i++){const a=cx,b=y+28+i*40;s+=`<path d="M${a} ${b-16}C${a+7} ${b-16} ${a+20} ${b+5} ${a+18} ${b+10}C${a+16} ${b+14} ${a-16} ${b+14} ${a-18} ${b+10}C${a-20} ${b+5} ${a-7} ${b-16} ${a} ${b-16}Z" fill="#fff" stroke="#b9ae98" stroke-width="2" stroke-linejoin="round"/><rect x="${a-8}" y="${b+1}" width="16" height="12" rx="2" fill="#2d3b2d"/>`;}
+  }else if(kind==='cherry'){
+    /* a pair of cherries, one above the other */
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fff" stroke="#f3c6d0" stroke-width="1.5"/><path d="M${cx+10} ${y+10}Q${cx+2} ${y+18} ${cx} ${y+30}M${cx+10} ${y+10}Q${cx+16} ${y+40} ${cx} ${y+66}" stroke="#5a8a2a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M${cx+10} ${y+10}Q${cx+20} ${y+2} ${cx+26} ${y+10}Q${cx+18} ${y+14} ${cx+10} ${y+10}Z" fill="#7cc24a"/>`;
+    for(let i=0;i<c;i++){const b=y+42+i*36;s+=`<circle cx="${cx}" cy="${b}" r="13" fill="#e63946" stroke="#a8202c" stroke-width="2"/><ellipse cx="${cx-4}" cy="${b-5}" rx="4" ry="3" fill="#fff" opacity=".6"/>`;}
+  }else if(kind==='tako'){
+    /* takoyaki on a boat-shaped plate, one column */
+    s+=`<path d="M${x} ${y}H${x+w}L${x+w-4} ${y+h}H${x+4}Z" fill="#e9d3a8" stroke="#c9a46b" stroke-width="2"/>`;
+    for(let i=0;i<c;i++){const b=y+26+i*36;s+=`<circle cx="${cx}" cy="${b}" r="15" fill="#d98b3a" stroke="#a8601e" stroke-width="1.6"/><path d="M${cx-12} ${b-4}Q${cx-4} ${b-10} ${cx} ${b-3}Q${cx+6} ${b-11} ${cx+12} ${b-3}" fill="none" stroke="#5a2a10" stroke-width="3.2" stroke-linecap="round"/><path d="M${cx-9} ${b+1}q3 -3 6 0M${cx+1} ${b+3}q3 -3 6 0" stroke="#f6e7b0" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="${cx-5}" cy="${b+7}" r="1.2" fill="#3a8a3a"/><circle cx="${cx+4}" cy="${b+8}" r="1.2" fill="#3a8a3a"/>`;}
+  }else if(kind==='relay'){
+    /* a relay team in one line; each team has its own headband colour */
+    const HB=['#e63946','#2f6fde','#f4b400'][g%3];
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#f4e3c8"/>`;
+    for(let i=0;i<c;i++){const b=y+12+i*58,sk=SKIN[(i+g)%4];s+=`<path d="M${cx-14} ${b+50}V${b+34}Q${cx-14} ${b+26} ${cx} ${b+26}Q${cx+14} ${b+26} ${cx+14} ${b+34}V${b+50}Z" fill="#fff" stroke="#cfd5dd" stroke-width="1.5"/><circle cx="${cx}" cy="${b+14}" r="12" fill="${sk}"/><path d="M${cx-12} ${b+10}Q${cx} ${b+4} ${cx+12} ${b+10}V${b+14}Q${cx} ${b+8} ${cx-12} ${b+14}Z" fill="${HB}"/><path d="M${cx+11} ${b+11}l7 -3M${cx+11} ${b+13}l7 2" stroke="${HB}" stroke-width="2.4" stroke-linecap="round"/><circle cx="${cx-4}" cy="${b+17}" r="1.6" fill="#1d1a17"/><circle cx="${cx+4}" cy="${b+17}" r="1.6" fill="#1d1a17"/><path d="M${cx-3} ${b+21}q3 2.5 6 0" stroke="#1d1a17" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;}
+    s+=`<rect x="${x+38}" y="${y+40}" width="6" height="18" rx="2" fill="${HB}" transform="rotate(20 ${x+41} ${y+49})"/>`;
+  }else if(kind==='choco'){
+    /* a chocolate bar: c blocks in one column */
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="#5a3320"/>`;
+    for(let i=0;i<c;i++){const b=y+4+i*26;s+=`<rect x="${x+4}" y="${b+2}" width="${w-8}" height="22" rx="3" fill="#7a4a2e"/><rect x="${x+8}" y="${b+5}" width="${w-16}" height="16" rx="2" fill="#8d5a38"/><path d="M${x+8} ${b+5}H${x+w-8}" stroke="#a87048" stroke-width="2"/>`;}
+  }else if(kind==='ball'){
+    const r=25,by=y+32;
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fff" stroke="#cfe5c4" stroke-width="1.5"/><g transform="translate(${cx-r} ${by-r}) scale(${2*r/40})"><circle cx="20" cy="20" r="18" fill="#fff" stroke="#222" stroke-width="2"/><path d="M20 13l6.7 4.9-2.6 7.9h-8.2l-2.6-7.9z" fill="#222"/><path d="M20 13V3.5M26.7 17.9l8.6-3M24.1 25.8l5.3 7.2M15.9 25.8l-5.3 7.2M13.3 17.9l-8.6-3" stroke="#222" stroke-width="2"/></g>`;
   }else if(kind==='pens'){
     s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#d9a46b"/><rect x="${x+5}" y="${y+6}" width="${w-10}" height="${h-12}" rx="6" fill="#bf8a52"/><rect x="${x+w-4}" y="${y-2}" width="12" height="${h+4}" rx="5" fill="#e9b97f" stroke="#c8925a" stroke-width="2"/>`;
     for(let i=0;i<c;i++){const b=y+15+i*26,a0=x+8;s+=`<rect x="${a0}" y="${b}" width="36" height="19" rx="4" fill="${PEN[i%7]}"/><rect x="${a0}" y="${b}" width="10" height="19" rx="4" fill="#000" fill-opacity=".22"/><rect x="${a0+12}" y="${b+3}" width="22" height="3" rx="1.5" fill="#fff" fill-opacity=".35"/><path d="M${a0+36} ${b}L${a0+48} ${b+9.5}L${a0+36} ${b+19}z" fill="#f2d7b0"/><path d="M${a0+43} ${b+5.5}L${a0+48} ${b+9.5}L${a0+43} ${b+13.5}z" fill="#555"/>`;}
   }else if(kind==='paper'){
-    s+=`<rect x="${x}" y="${y+10}" width="${w}" height="${h-10}" rx="12" fill="#fff" stroke="#d3d8ee" stroke-width="2"/>`+face(cx,y+8,12,g,true);
-    for(let i=0;i<c;i++){const b=y+32+i*28;s+=`<rect x="${cx-17}" y="${b}" width="34" height="23" rx="3" fill="${PAPER[i%5]}" transform="rotate(${i%2?3:-3} ${cx} ${b+11})"/>`;}
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#fff" stroke="#d3d8ee" stroke-width="2"/>`;
+    for(let i=0;i<c;i++){const b=y+10+i*28;s+=`<rect x="${cx-17}" y="${b}" width="34" height="23" rx="3" fill="${PAPER[i%5]}" transform="rotate(${i%2?3:-3} ${cx} ${b+11})"/>`;}
   }else if(kind==='team'){
     s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#8fd17c"/><line x1="${x+6}" y1="${y+h/2}" x2="${x+w-6}" y2="${y+h/2}" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`;
     const P=[];
@@ -341,7 +376,7 @@ function scene(k,hint,mark){
   if(key===sceneKey)return;sceneKey=key;
   if(KIND[st.c]==='gondola')return wheelScene(k,hint,mark);
   const c=st.c,s=S(),kind=KIND[c],[gw,gh]=size(kind,c);
-  const COLK={cheese:1,pens:1,paper:1,team:1},col1=!!COLK[kind];
+  const COLK={cheese:1,milk:1,dango:1,tray:1,cherry:1,tako:1,relay:1,choco:1,ball:1,pens:1,paper:1,team:1},col1=!!COLK[kind];
   const per=col1?Math.min(9,Math.max(k,5)):(innerWidth<600?3:5),gap=col1?26:20,gap5=col1&&k>5?16:0,pad=18,top=kind==='gondola'?44:kind==='team'?20:kind==='plate'?40:kind==='pens'?30:kind==='cake'?96:kind==='trike'?24:16,lab=(hint?36:14)+(kind==='plate'?24:0);
   const lines=Math.ceil(Math.max(k,1)/per),step=gh+lab+(kind==='gondola'||kind==='pens'?top-6:22);
   const W=per*gw+(per-1)*gap+gap5+2*pad,H=top+(lines-1)*step+gh+lab+8;
@@ -358,7 +393,7 @@ function scene(k,hint,mark){
   }
   if(kind==='plate'){out+=`<defs><pattern id="ging" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#fff"/><rect width="10" height="20" fill="#e63946" fill-opacity=".28"/><rect width="20" height="10" fill="#e63946" fill-opacity=".28"/></pattern></defs>`;for(let l=0;l<lines;l++){const gy=top+l*step;out+=`<rect x="0" y="${gy+gh*.3}" width="${W}" height="${gh*.7+14}" fill="url(#ging)"/><rect x="0" y="${gy+gh+14}" width="${W}" height="10" fill="#b5793f"/>`;}}
   if(kind==='trike'){out+=`<ellipse cx="${W*.2}" cy="${H+40}" rx="${W*.4}" ry="${H*.6}" fill="#cfeac0"/><ellipse cx="${W*.8}" cy="${H+60}" rx="${W*.45}" ry="${H*.55}" fill="#d9f0cc"/>`;for(let l=0;l<lines;l++){const gy=top+l*step;for(let t=0;t<per;t++){const tx=pad+t*(gw+gap)+gw+gap/2;if(t<per-1)out+=`<rect x="${tx-3}" y="${gy+30}" width="6" height="${gh-36}" fill="#8d6e4a"/><circle cx="${tx}" cy="${gy+24}" r="16" fill="#5fb85a"/><circle cx="${tx-9}" cy="${gy+32}" r="10" fill="#6cc466"/>`;}}}
-  if(kind==='cheese')for(let l=0;l<lines;l++){const gy=top+l*step;out+=`<rect x="0" y="${gy+gh+2}" width="${W}" height="12" fill="#b8c4cf"/><rect x="0" y="${gy+gh+14}" width="${W}" height="5" fill="#94a3b1"/>`;}
+  if(kind==='cheese'||kind==='milk')for(let l=0;l<lines;l++){const gy=top+l*step;out+=`<rect x="0" y="${gy+gh+2}" width="${W}" height="12" fill="#b8c4cf"/><rect x="0" y="${gy+gh+14}" width="${W}" height="5" fill="#94a3b1"/>`;}
   if(kind==='pens'||kind==='paper')for(let i=0;i<Math.ceil(H/26);i++)out+=`<path d="M0 ${i*26+8}Q${W/3} ${i*26+2} ${W*2/3} ${i*26+10}T${W} ${i*26+6}" fill="none" stroke="${kind==='pens'?'#e6cfac':'#dfe3f8'}" stroke-width="2"/>`;
   if(kind==='cake'){out+=`<path d="M0 8Q${W/2} 34 ${W} 8" fill="none" stroke="#7b8794" stroke-width="1.5"/>`;for(let i=1;i<20;i++){const t=i/20,bx=t*W,by=8+52*t*(1-t);out+=`<path d="M${fx(bx-8)} ${fx(by)}L${fx(bx+8)} ${fx(by)}L${fx(bx)} ${fx(by+14)}z" fill="${HUE[i%4]}"/>`;}[[W*.06,50,'#ff7a59'],[W*.13,58,'#6c8cff'],[W*.92,52,'#ffb703']].forEach(([bx,by,bc],i)=>out+=`<g class="${calm?'':'bob'}" style="animation-delay:-${i}s"><path d="M${bx} ${by+18}q-4 8 2 16" fill="none" stroke="#7b8794" stroke-width="1.2"/><ellipse cx="${bx}" cy="${by}" rx="13" ry="17" fill="${bc}"/></g>`);}
   if(GROUND[kind])for(let l=0;l<lines;l++){out+=`<rect x="0" y="${top+l*step+gh-10}" width="${W}" height="16" rx="8" fill="${GROUND[kind]}"/>`;}
@@ -407,6 +442,7 @@ const SFX={
   pop:()=>tone(420,0,.12,'sine',.16,900),
   fan:()=>{[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.22,'triangle',.16));}
 };
+if(window.KK&&KK.JS){SFX.good=KK.JS.suzu;SFX.try=KK.JS.poko;}
 function sfx(n){if(soundOn&&SFX[n])SFX[n]();}
 function sndIcon(){const b=$('snd');b.setAttribute('aria-pressed',soundOn);b.setAttribute('aria-label',soundOn?'音あり':'音なし');b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--soft)"/>${soundOn?'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l5 6M21 9l-5 6" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/>'}</svg>`;}
 function cheer(n){
