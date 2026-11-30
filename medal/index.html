@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE gentle and warm, for 7-8 year olds in Japan: a friendly hornbill (kokomo) talks to the child
+/* VOICE gentle and warm, for 7-8 year olds in Japan: a friendly owl teacher (ホー先生, speaks with じゃ) talks to the child
    IDEA a run of mixed facts that gets harder; one mistake ends it; bronze, silver and gold medals
    PICTURE the scene drawn large and softly alive: gondolas sway, players bounce
    COLOUR soft sky ground, white cards with pastel edges, coral, leaf green and sunny yellow
@@ -198,6 +198,8 @@ h1,.note{display:none}
 .hrow{display:flex;align-items:center;justify-content:center;gap:14px;min-height:30px}
 .hrow .num{font:600 22px Fredoka,'M PLUS Rounded 1c',sans-serif;color:#1f6f66}
 .hrow .num b{font-size:28px}
+.secs{font:600 18px Fredoka,'M PLUS Rounded 1c',sans-serif;color:#b47b00;margin-top:-2px}.secs b{font-size:26px}
+@media(prefers-reduced-motion:no-preference){.secs.chg{animation:secpop .7s ease-out}@keyframes secpop{0%{transform:scale(1.8);color:#e63946}100%{transform:none}}}
 .tbar{position:relative;width:100%;max-width:380px;height:22px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 2px #bfe3dc;margin-top:4px}
 .tbar .fill{position:absolute;left:3px;top:3px;bottom:3px;width:calc(100% - 6px);border-radius:8px;background:#2fa86b;animation:drain linear forwards}
 @keyframes drain{0%{width:calc(100% - 6px);background:#2fa86b}55%{background:#ffb703}80%{background:#ff7a59}100%{width:0;background:#e63946}}
@@ -232,6 +234,11 @@ h1,.note{display:none}
 .flyx{position:absolute;left:0;width:90px;z-index:3}
 .flyx svg{width:90px;height:auto;display:block}
 .p3 .flyx,.p3 .flyx svg{width:110px}
+.cert.tate{writing-mode:vertical-rl;height:min(330px,60vh);max-width:100%;overflow-x:auto;margin:0 auto 12px;padding:16px 14px;text-align:start;font-family:'M PLUS Rounded 1c','Hiragino Mincho ProN','Yu Mincho',serif;line-height:1.9;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.cert.tate p{margin:0 4px}.cert.tate .tt{font-size:30px;font-weight:800;letter-spacing:.3em;color:#b47b00}.cert.tate .tn{font-size:22px;font-weight:800;margin-top:40px}.cert.tate .tb{font-size:16px;line-height:1.7}.cert.tate .td{font-size:14px;color:#62708a;margin-top:auto}.cert.tate .tf{font-size:15px;font-weight:700}.cert.tate .crown{writing-mode:horizontal-tb;align-self:center}
+.party .hana svg{width:96px;height:auto;margin-bottom:4px}
+.party .tnk{position:absolute;bottom:4%;left:0;width:90px;z-index:3}
+@media(prefers-reduced-motion:no-preference){.party .tnk{animation:tnkRun 5s linear infinite}@keyframes tnkRun{0%{transform:translateX(-100px)}45%{transform:translateX(45vw) rotate(0)}52%{transform:translateX(52vw) rotate(-90deg) translateY(10px)}60%{transform:translateX(55vw) rotate(-90deg) translateY(10px)}66%{transform:translateX(57vw) rotate(0)}100%{transform:translateX(110vw)}}}
 .cert{border:4px double #e0a100;background:linear-gradient(#fffdf3,#fff3cf);border-radius:20px;padding:10px 14px;text-align:center;margin-bottom:12px;color:#273449}
 .cert .crown svg{width:64px;height:auto}
 .cert p{margin:0}
@@ -267,7 +274,7 @@ h1,.note{display:none}
 .chips{display:none}
 }
 
-/* failure scene: Kokomo close-up */
+/* failure scene: the owl close-up */
 .tnt{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:rgba(18,30,40,.72);text-align:center;cursor:pointer;overflow:hidden}
 .tnt.t1{background:radial-gradient(circle at 50% 40%,rgba(255,183,3,.45),rgba(18,30,40,.8) 70%)}
 .tnt.t2{background:radial-gradient(circle at 50% 40%,rgba(154,165,177,.5),rgba(18,30,40,.85) 70%)}
@@ -306,20 +313,7 @@ h1,.note{display:none}
   <div class="grid">
     <div>
       <div class="talk">
-        <svg class="bird kang" id="bird" viewBox="0 0 80 80" aria-hidden="true">
-          <g class="body">
-            <path d="M14 58C6 66 6 76 12 78L24 64Z" fill="#f4f4f4" stroke="#c9c9c9"/>
-            <ellipse cx="30" cy="54" rx="20" ry="18" fill="#1f2430"/>
-            <ellipse cx="32" cy="60" rx="10" ry="8" fill="#2c3342"/>
-            <circle cx="36" cy="30" r="15" fill="#1f2430"/>
-            <path d="M30 18C34 8 54 8 62 16C58 18 48 19 40 20Z" fill="#f2c14e"/>
-            <path d="M46 26C58 24 72 28 78 36C70 38 56 38 46 36Z" fill="#f2a93b"/>
-            <path class="jaw" d="M46 36C56 38 68 38 76 38C70 42 56 44 46 40Z" fill="#e08e1e"/>
-            <circle cx="40" cy="28" r="5.4" fill="#4aa3df"/><circle cx="40" cy="28" r="3.2" fill="#273449"/><circle cx="41.2" cy="26.8" r="1.1" fill="#fff"/>
-            <circle cx="34" cy="38" r="3" fill="#ff8fa3" opacity=".55"/>
-            <ellipse cx="24" cy="74" rx="6" ry="3" fill="#8a7a5a"/><ellipse cx="38" cy="74" rx="6" ry="3" fill="#8a7a5a"/>
-          </g>
-        </svg>
+        <svg class="bird kang" id="bird" viewBox="0 0 80 80" aria-hidden="true"><g class="body"><ellipse cx="40" cy="76" rx="20" ry="3.5" fill="#000" opacity=".08"/><path d="M19 29L13 10L29 21Z" fill="#7a4e33"/><path d="M61 29L67 10L51 21Z" fill="#7a4e33"/><ellipse cx="40" cy="47" rx="24" ry="27" fill="#9b6643"/><path d="M17 44Q8 58 20 68Q23 55 23 46Z" fill="#7a4e33"/><path d="M63 44Q72 58 60 68Q57 55 57 46Z" fill="#7a4e33"/><ellipse cx="40" cy="57" rx="15" ry="15" fill="#f3dcb8"/><path d="M33 53q3 3 6 0M41 53q3 3 6 0M37 60q3 3 6 0" stroke="#c9a47a" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="33" rx="22" ry="17" fill="#c98f60"/><circle cx="31" cy="33" r="8.5" fill="#fff"/><circle cx="49" cy="33" r="8.5" fill="#fff"/><circle cx="32" cy="34" r="4.2" fill="#273449"/><circle cx="33.3" cy="32.5" r="1.3" fill="#fff"/><circle cx="48" cy="34" r="4.2" fill="#273449"/><circle cx="49.3" cy="32.5" r="1.3" fill="#fff"/><circle cx="31" cy="33" r="9.5" fill="none" stroke="#4a3020" stroke-width="1.8"/><circle cx="49" cy="33" r="9.5" fill="none" stroke="#4a3020" stroke-width="1.8"/><path d="M38.4 32Q40 30.4 41.6 32" fill="none" stroke="#4a3020" stroke-width="1.8"/><path d="M36.5 41H43.5L40 45.5Z" fill="#f2a93b"/><path class="jaw" d="M37.5 44H42.5L40 48Z" fill="#d9831c"/><circle cx="25" cy="42" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="55" cy="42" r="3" fill="#ff8fa3" opacity=".55"/><path d="M31 73l-3 3.5M33.5 73.5v3.5M36 73l3 3.5M44 73l-3 3.5M46.5 73.5v3.5M49 73l3 3.5" stroke="#e0962e" stroke-width="2" stroke-linecap="round"/><g class="acc"></g></g></svg>
         <div class="bubble" aria-live="polite"><button class="snd" id="snd" aria-label="音あり" aria-pressed="true"></button><p class="q" id="task"></p><p class="m" id="msg"></p></div>
       </div>
       <div class="fig"><div class="stage" id="stage"></div></div>
@@ -342,28 +336,29 @@ if(window.KK)KK.bar();
 const save=()=>{R.best=Math.max(R.bests[1],R.bests[2],R.bests[3]);window.KK&&KK.save();};
 /* Three challenges. Each one opens when the one before is passed.
    Bronze: 30 questions, 3 hearts, no clock. Easy first, harder in the second half.
-   Silver: 81 in a row, hard from the start, 8 s each, 6 s from question 25, 4 s from 60, 3 s from 70. A mistake starts it again.
-   Gold:   81 in a row, hard from the start, the clock gets shorter: 5 s, then 4 s from question 30, 3 s from 60, 2 s from 70. */
+   Silver: 81 in a row. 6 s each, 4 s from question 13, 3 s from 30, 2 s from 50, 1.5 s from 70. A short break when the clock changes. A mistake starts it again.
+   Gold:   81 in a row. 5 s, 3 s from question 13, 2 s from 30, 1.5 s from 50, 1.3 s from 70. No break: the seconds are shown under the answer box. */
 const TIERS=[null,
   {goal:30,lives:3,limit:()=>0},
-  {goal:81,lives:1,limit:n=>n<24?8:n<59?6:n<69?4:3},
-  {goal:81,lives:1,limit:n=>n<29?5:n<59?4:n<69?3:2}
+  {goal:81,lives:1,limit:n=>n<12?6:n<29?4:n<49?3:n<69?2:1.5},
+  {goal:81,lives:1,limit:n=>n<12?5:n<29?3:n<49?2:n<69?1.5:1.3}
 ];
 const MC=['','#cd7f32','#9aa5b1','#ffb703'],MN=['','銅','銀','金'];
 const HARD=['6x7','7x6','6x8','8x6','7x7','7x8','8x7','7x9','9x7','8x8','8x9','9x8','6x9','9x6','4x7','7x4','4x8','8x4','6x6','9x9','3x7','7x3','3x8','8x3','4x6','6x4','3x9','9x3','4x9','9x4'];
 const T={
-  home:'ちょうせんをえらんでね。メダルをとると、つぎがひらくよ。',
-  rule:['30もん。<b>ハート3つ</b>。時間せいげんなし。','<b>81もんれんぞく。</b>時間がだんだん短くなる：8、6、4、3びょう。1回まちがえたら最初から。','<b>81もんれんぞく。</b>時間がだんだん短くなる：5、4、3、2びょう。'],
+  home:'ちょうせんをえらぶのじゃ。メダルをとると、つぎがひらくぞ。',
+  rule:['30もん。<b>ハート3つ</b>。時間せいげんなし。','<b>81もんれんぞく。</b>時間がだんだん短くなる：6、4、3、2、1.5びょう。1回まちがえたら最初から。','<b>81もんれんぞく。</b>時間がだんだん短くなる：5、3、2、1.5、1.3びょう。'],
   locked:m=>`さきに${MN[m-1]}メダルをとろう。`,
+  secs:L=>`1もん <b>${L}</b> びょう`,
   passed:'ごうかく！', best:b=>`ベスト：${b}`,
-  play:(t,n)=>t===3?'金メダルにちょうせん。':t===2?'銀メダルにちょうせん。':n<15?'あわてないで。考えて答えよう。':'むずかしいのが来るよ！',
+  play:(t,n)=>t===3?'金メダルにちょうせん。':t===2?'銀メダルにちょうせん。':n<15?'あわてずに、考えて答えるのじゃ。':'むずかしいのが来るぞ！',
   rest:(L,first)=>first?`1もん<b>${L}びょう</b>。じゅんびはいい？`:`ひと休み。ここからは1もん<b>${L}びょう</b>！`,
   restBig:L=>`${L}びょう`, restTop:first=>first?'1もんの時間':'ここからは', goNow:'スタート！',
   short:['そう！','いいね！','すごい！','せいかい！','ナイス！','さすが！'],
   cheer:(t,n)=>{const g=TIERS[t].goal,left=g-n;
     if(n===Math.floor(g/2))return'半分きた！';if(left===10)return'あと10もん！';if(left===1)return'ラスト1もん！';return null;},
   fast:['はやい！','いなずま！','すばやい！','わあ、はやい！'],
-  prize:['ごほうび：銅メダルと鳥たちのパーティー','ごほうび：銀メダルと花火と鳥たち','ごほうび：金のかんむりと、名前入りのチャンピオンしょう'],
+  prize:['ごほうび：銅メダルとはなまる、動物たちのパーティー','ごほうび：銀メダルと花火','ごほうび：金のトロフィーと、名前入りのしょうじょう'],
   champ:'九九チャンピオン', tapgo:'タップしてつづける',
   heart:(f,v,h)=>`あっ！<b>${f} = ${v}</b>。ハートはあと${h}つ。`,
   over:(f,v,why)=>`${why} <b>${f} = ${v}</b>。`,
@@ -371,13 +366,14 @@ const T={
   link:(a,b)=>b>1?`${a} × ${b-1} = ${a*(b-1)} より ${a} 大きいよ。`:`${a} が1つ分だよ。`,
   result:(n,g,nb)=>`${g}もん中 <b>${n}</b>もん。`+(nb?' 自己ベスト！':''),
   back:'このもんだいは、またすぐ出るよ。つぎはできるよ！',
-  win:m=>`${MN[m]}メダル！ごうかく！`, open:m=>m<3?`${MN[m+1]}メダルのちょうせんがひらいたよ。`:'きみは九九チャンピオンだ！',
+  win:m=>`${MN[m]}メダル！ごうかく！`, open:m=>m<3?`${MN[m+1]}メダルのちょうせんがひらいたよ。`:'きみは九九チャンピオンじゃ！',
   go:'つぎへ', again:'もう一度', menu:'もどる', next:m=>`${MN[m+1]}にちょうせん`
 };
 
 const $=id=>document.getElementById(id);
 const calm=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const key=(a,b)=>a+'x'+b,unkey=k=>k.split('x').map(Number);
+const TANUKI=`<g class="body"><ellipse cx="40" cy="76" rx="20" ry="3.5" fill="#000" opacity=".08"/><path d="M58 62C72 66 74 54 66 50C64 56 62 58 56 58Z" fill="#7a5a3c"/><path d="M66 52l4 2M64 57l5 2" stroke="#3a2a1c" stroke-width="2.4"/><ellipse cx="40" cy="56" rx="19" ry="17" fill="#9b7650"/><ellipse cx="40" cy="60" rx="11" ry="11" fill="#f1dfc2"/><ellipse cx="30" cy="72" rx="6" ry="3.5" fill="#3a2a1c"/><ellipse cx="50" cy="72" rx="6" ry="3.5" fill="#3a2a1c"/><circle cx="24" cy="18" r="6" fill="#7a5a3c"/><circle cx="56" cy="18" r="6" fill="#7a5a3c"/><circle cx="40" cy="32" r="19" fill="#9b7650"/><path d="M22 32Q28 24 36 30Q38 38 30 40Q22 40 22 32ZM58 32Q52 24 44 30Q42 38 50 40Q58 40 58 32Z" fill="#3a2a1c"/><circle cx="31" cy="32" r="2.8" fill="#273449"/><circle cx="31.8" cy="31.0" r="0.9" fill="#fff"/><circle cx="49" cy="32" r="2.8" fill="#273449"/><circle cx="49.8" cy="31.0" r="0.9" fill="#fff"/><ellipse cx="40" cy="40" rx="7" ry="5" fill="#f1dfc2"/><ellipse cx="40" cy="38" rx="2.4" ry="1.8" fill="#273449"/><path class="jaw" d="M37 42Q40 45 43 42Q40 44 37 42Z" fill="#7a3a34" stroke="#7a3a34" stroke-width="1"/></g>`;
 let st={ph:'menu'},lastSay='',talkT=0,timerT=0;
 
 /* ---------- choosing the next question ---------- */
@@ -388,8 +384,8 @@ function pool(t,n){
 function weight(t,n,k,a,b){
   let w=1+3*(R.weak[k]||0);const hard=HARD.includes(k);
   if(t===1&&n>=15&&hard)w+=2+ (n>=22?3:0);
-  if(t===2)w+=hard?3:0;
-  if(t===3)w=hard?w+6:(a<=2||b<=2?w*.25:w);
+  if(t===2){w+=hard?3:0;if(a===2||b===2)w*=.25;else if(a===5||b===5)w*=.5;}
+  if(t===3)w=hard?w+6:(a<=2||b<=2||a===5||b===5?w*.1:w);
   if(b===1)w*=.3;
   return w;
 }
@@ -407,6 +403,7 @@ function ask(){
   st.recent.push(key(a,b));if(st.recent.length>6)st.recent.shift();
   clearTimeout(timerT);const L=TIERS[st.t].limit(st.n);
   /* when the clock changes (or starts), pause: show the new time and count 3, 2, 1 */
+  if(st.t===3&&L&&st.lastL&&L!==st.lastL){st.lastL=L;st.chg=1;}
   if(L&&L!==st.lastL){const first=!st.lastL;st.lastL=L;st.ph='rest';st.restL=L;st.restFirst=first;st.cd=3;render();sfx('tick');
     const tok=st,step=()=>{if(st!==tok||st.ph!=='rest')return;st.cd--;if(st.cd>0){countDown();sfx('tick');restT=setTimeout(step,900);}else{st.cd=0;countDown();sfx('pop');restT=setTimeout(go,500);}};
     restT=setTimeout(step,1300);return;}
@@ -416,17 +413,18 @@ let restT=0;
 function go(){
   st.ph='play';st.t0=performance.now();const L=TIERS[st.t].limit(st.n);
   clearTimeout(timerT);if(L)timerT=setTimeout(()=>{if(st.ph==='play')miss('late');},L*1000);
-  render(true);
+  render(true);st.chg=0;
 }
 function countDown(){const e=$('cd');if(e){e.textContent=st.cd||T.goNow;e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop');}}
 function start(t){
-  /* first silver or gold try: Kokomo explains the new rules first */
+  /* first silver or gold try: the owl explains the new rules first */
   if(t>1&&window.KK&&KK.intro('medal'+t,false,()=>start(t)))return;
   const due=[];if(R.pend[t])due.push({k:R.pend[t],at:4});delete R.pend[t];
   st={ph:'play',say:'',t,n:0,lastL:0,lives:TIERS[t].lives,input:'',recent:[],due,startBest:R.bests[t]};R.runs++;save();sfx('pop');ask();
 }
 function miss(why){
   clearTimeout(timerT);
+  if(noStop()){const k=key(st.a,st.b);R.weak[k]=Math.min(5,(R.weak[k]||0)+2);save();st.n++;if(st.n>=TIERS[st.t].goal){st.n--;correct();return;}st.say=`デバッグ：${st.a}×${st.b}=${st.a*st.b}（${why==='late'?'時間切れ':'まちがい'}）。そのまま進むよ。`;st.sayAt=performance.now();sfx('try');ask();return;}
   const k=key(st.a,st.b);R.weak[k]=Math.min(5,(R.weak[k]||0)+2);st.why=why;
   st.bad=st.input;st.lives--;
   if(st.lives>0){st.due.push({k,at:st.n+5});st.ph='oops';save();sfx('try');render();return;}
@@ -434,7 +432,7 @@ function miss(why){
   R.fails[st.t]=(R.fails[st.t]||0)+1;save();
   st.ph='over';sfx('try');render();setTimeout(taunt,250);
 }
-/* ---------- when a run ends: Kokomo flies in close and talks ----------
+/* ---------- when a run ends: the owl flies in close and talks ----------
    bronze: big cheer-up; silver: teasing to wake up the fighting spirit; gold: one-line reason + "gold is far away" */
 let lastTaunt='';
 function taunt(){
@@ -445,27 +443,27 @@ function taunt(){
   let big,sub,list;
   if(t===1){
     list=[];
-    if(left<=5)list.push([`おしい！！`,`あと${left}もんだよ、${you}！銅メダルはすぐそこ。もう1回！`]);
-    if(nb&&n>0)list.push([`自己ベスト ${n}もん！`,`${you}、どんどん強くなってるよ。もう1回いこう！`]);
-    if(n<5)list.push([`じゅんび運動おわり！`,`頭が目をさましたね。さあ、もう1回！`]);
-    if(fails>=3)list.push([`あきらめないで！`,`チャンピオンだってまちがえる。そしてまたちょうせんするんだ。${you}ならできる！`]);
-    if(n>=15&&left>5)list.push([`もう半分きたよ！`,`もう${n}もんせいかい、${you}。銅メダルが近づいてる！`]);
-    if(n>=5)list.push([`その調子、${you}！`,`${n}もんせいかい！銅メダルがまってるよ。`]);
+    if(left<=5)list.push([`おしい！！`,`あと${left}もんじゃよ、${you}！銅メダルはすぐそこ。もう1回！`]);
+    if(nb&&n>0)list.push([`自己ベスト ${n}もん！`,`${you}、どんどん強くなっておるよ。もう1回いこう！`]);
+    if(n<5)list.push([`じゅんび運動おわり！`,`頭が目をさましたのう。さあ、もう1回！`]);
+    if(fails>=3)list.push([`あきらめないで！`,`チャンピオンだってまちがえる。そしてまたちょうせんするんじゃ。${you}ならできる！`]);
+    if(n>=15&&left>5)list.push([`もう半分きたよ！`,`もう${n}もんせいかい、${you}。銅メダルが近づいておる！`]);
+    if(n>=5)list.push([`その調子、${you}！`,`${n}もんせいかい！銅メダルがまっておるよ。`]);
     list.push([`ドンマイ、ドンマイ！`,`気にしない、気にしない。きみならできる！`]);
     sub=null;
   }else if(t===2){
     list=[];
-    if(late){list.push([`おそ〜い！`,`時計の勝ちだね、${you}。へへっ。リベンジする？`],[`チクタク…ドカーン！`,`${L}びょうじゃ間に合わないの？ほんとに？`]);}
-    else{list.push([`あれれ？ ${f} = ${v}`,`${bad} じゃないよ！かんたんでしょ？なんでまちがえたの？`]);}
+    if(late){list.push([`おそ〜い！`,`時計の勝ちじゃな、${you}。ほっほっ。リベンジする？`],[`チクタク…ドカーン！`,`${L}びょうじゃ間に合わないの？ほんとに？`]);}
+    else{list.push([`あれれ？ ${f} = ${v}`,`${bad} じゃないよ！かんたんじゃろう？なんでまちがえたの？`]);}
     const easy=[st.a,st.b].some(x=>x===1||x===2||x===5||x===10);
-    if(!late&&easy)list.push([`${f} で？！うそでしょ？`,`それ、赤ちゃん九九だよ、${you}！ココモだって知ってるよ。`]);
-    if(!late&&!easy&&st.a>=6&&st.b>=6)list.push([`${f} でつかまえた！`,`ココモはきみの弱点を見つけたぞ。へへっ。なおせるものならなおしてみな！`]);
+    if(!late&&easy)list.push([`${f} で？！うそじゃろう？`,`それ、赤ちゃん九九じゃよ、${you}！わしだって知っておるよ。`]);
+    if(!late&&!easy&&st.a>=6&&st.b>=6)list.push([`${f} でつかまえた！`,`わしはきみの弱点を見つけたぞ。ほっほっ。なおせるものならなおしてみな！`]);
     if(n>=40&&left>10)list.push([`半分まで来て…ころんだ！`,`いたた！${n}もんせいかいして、ドカーン。もう1回？`]);
     if(left<=10)list.push([`銀まであと${left}もんで…落とした！`,`つぎはさいごまで行ける？むりだと思うな…くやしかったら見せてよ！`]);
-    if(n<10)list.push([`もう？！たった${n}もん？`,`九九がとくいだと思ってたのになあ、${you}。`]);
-    if(nb)list.push([`自己ベスト${n}もん。まあまあかな…`,`…初心者にしてはね。銀は81もんだよ。へへっ。`]);
-    if(fails>=3)list.push([`${fails}回目。まだ銀なし！`,`もうあきらめる、${you}？あきらめるでしょ？`]);
-    list.push([`銀？今日はむりだね！`,`銀は強い子のもの。${you}は強い？`],[`はっはっは！`,`またココモの勝ち！じゅんびができたらおいで。`]);
+    if(n<10)list.push([`もう？！たった${n}もん？`,`九九がとくいだと思っておったのになあ、${you}。`]);
+    if(nb)list.push([`自己ベスト${n}もん。まあまあかのう…`,`…初心者にしてはね。銀は81もんじゃよ。ほっほっ。`]);
+    if(fails>=3)list.push([`${fails}回目。まだ銀なし！`,`もうあきらめる、${you}？あきらめるじゃろう？`]);
+    list.push([`銀？今日はむりじゃな！`,`銀は強い子のもの。${you}は強い？`],[`ほっほっほ！`,`またわしの勝ち！じゅんびができたらおいで。`]);
   }else{
     /* gold: not random. The line is chosen by the situation (how many tries, how far, which fact, what kind of mistake),
        and inside a situation the lines rotate with the number of tries, so a child who tries again and again keeps seeing new ones. */
@@ -487,27 +485,27 @@ function taunt(){
     const prev=G.hist.length>1?G.hist[G.hist.length-2]:0,gain=n-prev,pct=Math.round(n/81*100);
     const easy=[st.a,st.b].some(x=>x===1||x===2||x===5);
     const L3={
-      first:[[`ようこそ、金の世界へ。`,`ここは${L}びょうの世界。銀とはレベルがちがうよ。`],[`金は、そんなに甘くない。`,`1回目でとれた子はいないよ。たぶんね。`],[`ふふふ、はじめての金。`,`さあ、何回目でとれるかな？`]],
-      mile:{10:[`10回目のちょうせん。`,`10回くやしい思いをした子だけが、金に近づくんだ。`],20:[`20回目！`,`ココモ、きみのしつこさはみとめるよ。でも金はまだあげない。`],30:[`30回…！`,`ここまで来たら、もう金をとるしかないね。`],50:[`50回目のちょうせん。`,`50回あきらめなかった子は、もうふつうの子じゃない。`],100:[`100回…！`,`伝説になりそうだね、${you}。`]},
-      close3:[[`あと${left}もん…！！`,`手がとどいてたのに！ココモ、ちょっとあせったよ。`],[`うわあ、あと${left}！`,`金がにげていったね。つぎはつかまえられる？`],[`ゴール前でころんだ！`,`あと${left}もん。ここが金と銀の、さいごのかべ。`]],
-      again:[[`また ${f}！`,`${again}回目だよ。ココモ、もう覚えちゃった。きみのにがては ${f}。`],[`${f}、${again}回目。`,`同じところで止まるのは、そこがきみのかべだから。こわしてみな。`],[`${f} にまたやられた！`,`ココモのメモ帳：${you}のにがて ${f}。カードで100回となえてから来てね。`],[`${f} が、きみのラスボス。`,`${again}回目のたたかい。ラスボスをたおした子が、金をとる。`]],
-      best:[[`自己ベスト ${n}！`,`でも金は81。まだ ${left}もん足りないよ。`],[`記録こうしん、${n}もん。`,`ココモ、ちょっとだけおどろいた。ちょっとだけね。`],[`ベスト ${n}、やるじゃん。`,`このまま行けば…いや、まだ言わないでおこう。`]],
-      zero:[[`1もん目で？！`,`まだスタートラインだよ、${you}。深呼吸してからおいで。`],[`えっ、もうおわり？`,`金のちょうせんは、1もん目から本番だよ。`]],
-      early:[[`たった${n}もん？`,`銀のときの${you}はどこへ行ったの？`],[`はやすぎる！`,`${n}もんで終わり。ウォーミングアップじゃないんだよ。`],[`まだ序盤だよ！`,`金はマラソン。さいしょであわてない。`]],
-      late:[[`おそい！`,`金は考えてからじゃまにあわない。目で見たしゅんかんに答えるんだ。`],[`チクタク、アウト。`,`${L}びょうは長い？短い？金の子には長いらしいよ。`],[`時間切れ。`,`九九は「計算」じゃなくて「反しゃ」になるまでやるんだ。`],[`手がとまったね。`,`金メダルの子は、まよわない。`]],
-      easy:[[`${f} で！？`,`金をねらう子が ${f} でまちがえるとは…ココモ、わらっちゃった。`],[`かんたんな九九ほど、こわい。`,`油だんたいてき。`],[`まさかの ${f}！`,`むずかしい九九は合ってるのに…これが金のわなだよ。`]],
-      next:[[`1つずれた！`,`${bad} は ${other} の答え。となりのだんにすべったね。`],[`おしい、でもダメ。`,`それは ${other}。1つ分ずれただけ…でも金は1つのずれもゆるさない。`],[`となりのへやに入った！`,`${other} = ${bad}。${f} は、その1つとなりだよ。`]],
-      swap:[[`数字が入れかわった！`,`${v} を ${bad} って。あわてると数字がひっくりかえるよ。`],[`さかさま！`,`答えはわかってたのに、指がまちがえたね。`],[`指がすべった？`,`頭は金、指は銀だったね。`]],
-      close:[[`おしい数字…`,`${v} と ${bad}。近いけど、金では「近い」はまちがいだよ。`],[`ニアミス！`,`だいたい合ってる、は金ではゼロ点。`],[`${bad}？ ざんねん、${v}。`,`ちょっとの数のずれが、金と銀を分けるんだ。`]],
-      table:[[`それは ${other} の答え！`,`頭の中の九九表で、場所をまちがえたね。`],[`よその九九がまざった！`,`${bad} は ${other}。${f} は ${v}。`],[`九九の引っこし！`,`${f} の場所に ${other} が住んでたよ。`]],
-      none:[[`それ、九九の答えにない数だよ。`,`九九表に ${bad} はないんだ。あわてたね。`],[`？？？`,`${bad} …どこから来たの、その数。`]],
-      near10:[[`あと${left}もん。`,`金はもう見えてる。あとは手をのばすだけ。`],[`おしかった…けど。`,`あと${left}もんのところに、金のかべがあるんだ。`],[`ラストスパートでつかまえた！`,`さいごの10もんは、ココモがいちばんこわい九九を出してるんだよ。`]],
-      slump:[[`ちょっとつかれた？`,`さいきん、${best}もんまでとどいてないね。休むのも作戦だよ。`],[`あせりが出てるね。`,`ゆっくり九九をとなえてから、またおいで。ココモはまってるよ。`],[`休む？つづける？`,`決めるのは${you}。どっちをえらんでも、金への道はつづいてる。`],[`今日はここまでにする？`,`ねむっている間に、頭は九九を整理してくれるんだって。明日のきみは今日より速いよ。`],[`空回りしてるかも。`,`一回ほかのゲームで遊んでから来ると、手がかるくなるよ。`]],
-      cheer:[[`金はまだまだ遠い。`,`…でも、${you}ならいつかとどくと、ココモは思ってる。`],[`くやしい？`,`くやしいなら、まだのびるってこと。`],[`ココモはしってるよ。`,`${fails}回ちょうせんした子は、もう九九のスピードが前とちがう。`],[`「できない」じゃなくて「まだ」。`,`金は、まだとれていないだけ。`],[`失敗は地図だよ。`,`どこを練習すればいいか、ちゃんと教えてくれる。`],[`むずかしいのは、のびているしょうこ。`,`かんたんなことをしても、頭は強くならないんだ。`],[`銀をとった日を思い出して。`,`あの日も${R.fails[2]?R.fails[2]+'回':'何回も'}失敗して、それでもとったよね。`]],
-      push:[[`行けると思ったのに！`,`ココモも、行けると思ってた。ほんとだよ。`],[`行けそうだったね。`,`ここまで来られたんだから、つぎはもっと先まで行ける。`],[`自分を信じて。`,`${n}もん答えた頭は、ちゃんと九九を知ってる。`],[`もう少しだったのに…`,`くやしさは、つぎのちょうせんのエネルギーだよ。`],[`いい流れだった！`,`さっきのリズムを思い出して。きみならできる。`],[`ここまで来たのはほんもの。`,`${n}もんれんぞくは、まぐれではできないよ。`],[`手がふるえた？`,`金の前ではだれでもふるえる。それでも進む子が金をとる。`],[`止まったのは1もんだけ。`,`${n}もんは合ってた。そっちを数えよう。`],[`金の門が見えてたよ。`,`つぎは、その門をくぐろう。`],[`あきらめない子が、さいごに勝つ。`,`ココモは${you}がゴールする日を、ちょっと楽しみにしてる。`],[`さっきの${you}、かっこよかった。`,`あとは、さいごまで走りきるだけ。`],[`深呼吸。`,`あせらなければ、きみはもっと行ける。`],[`ドキドキした？`,`それは、本気だったしょうこ。`],[`考えすぎないで。`,`九九は頭より先に、指が知ってる。リズムで行こう。`],[`${n}もん、一度もまちがえなかった。`,`それができる子は、もう金の入り口に立ってる。`],[`今の${n}もんは消えないよ。`,`きみの頭にちゃんとのこってる。つぎはそこからスタート。`],[`金メダルの子も、ここで何回も止まった。`,`止まった数だけ、つよくなるんだ。`],[`あと${left}もん分の力は、もうきみの中にある。`,`あとは、さいごまで出しきるだけ。`],[`本番に強い子になろう。`,`さいごの1もんまで、さいしょの1もんと同じ気持ちで。`],[`集中、きれちゃった？`,`つぎは、40もんをこえたら一回だけ深く息をしてみて。`]],
-      prog:[[`前より${gain}もん先まで来た！`,`のびてる。数字はうそをつかないよ。`],[`道のりの${pct}%まで来た。`,`のこりは${left}もん。さいしょのころのきみより、ずっと近い。`],[`さいきんの平きんは${Math.round(avg5)}もん。`,`さいしょのころとくらべてごらん。ちゃんと上がってるよ。`],[`ベストは${best}もん。`,`金まで、あと${81-best}もん分。1回1回、ちぢまってる。`]],
-      last:[`行けると思ったのに…`,`あと少しだった。`,`自分を信じて。`,`金は、もうそこにある。`,`つぎは、行ける。`,`…おしい。`,`ここまで来たきみなら。`,`もう1回。`,`ゴールは見えてる。`,`まだ終わりじゃない。`,`くやしいね。でも、近い。`,`金の手ざわり、感じた？`,`あとちょっと、だったね。`,`ここまで来たことが、すごい。`,`もう、手がとどく。`,`きみは、もう金の近くにいる。`,`つぎのきみは、もっと強い。`,`のこり${left}もん。それだけ。`,`ココモ、本気であせったよ。`,`ゴールが、きみをまってる。`,`ふるえるほど、本気だったね。`,`あきらめるには、近すぎる。`,`深呼吸して、もう一度。`,`金は、にげない。`,`きみなら、とどく。`,`今日いちばん、かがやいてた。`,`この${n}もんは、ほんもの。`,`くやしさは、金の材料。`,`ゴールテープ、見えてたよ。`,`さいごの1歩、つぎにとっておこう。`],
-      tease:[[`金？まだまだだね。`,`銀で満足してもいいんだよ？ふふっ。`],[`金はいちばんの子だけ。`,`きみはいちばん？それとも2番？`],[`ココモの勝ち！`,`金メダルはココモが守ってるよ。うばえるものならうばってみな。`],[`金メダルはまだまだ遠い。`,`${fails}回目のちょうせんも、ココモの勝ち。`],[`ざんねーん！`,`金のゴールは、きみが思っているより遠いよ。`],[`ふふん。`,`ここまで来られる子は少ない。でも金をとる子はもっと少ない。`]]
+      first:[[`ようこそ、金の世界へ。`,`ここは${L}びょうの世界。銀とはレベルがちがうよ。`],[`金は、そんなに甘くない。`,`1回目でとれた子はいないよ。たぶんね。`],[`ほっほっほ、はじめての金。`,`さあ、何回目でとれるかのう？`]],
+      mile:{10:[`10回目のちょうせん。`,`10回くやしい思いをした子だけが、金に近づくんじゃ。`],20:[`20回目！`,`わし、きみのしつこさはみとめるよ。でも金はまだあげない。`],30:[`30回…！`,`ここまで来たら、もう金をとるしかないのう。`],50:[`50回目のちょうせん。`,`50回あきらめなかった子は、もうふつうの子じゃない。`],100:[`100回…！`,`伝説になりそうじゃな、${you}。`]},
+      close3:[[`あと${left}もん…！！`,`手がとどいてたのに！わし、ちょっとあせったよ。`],[`うわあ、あと${left}！`,`金がにげていったのう。つぎはつかまえられる？`],[`ゴール前でころんだ！`,`あと${left}もん。ここが金と銀の、さいごのかべ。`]],
+      again:[[`また ${f}！`,`${again}回目じゃよ。わし、もう覚えちゃった。きみのにがては ${f}。`],[`${f}、${again}回目。`,`同じところで止まるのは、そこがきみのかべだから。こわしてみな。`],[`${f} にまたやられた！`,`わしのメモ帳：${you}のにがて ${f}。カードで100回となえてから来てね。`],[`${f} が、きみのラスボス。`,`${again}回目のたたかい。ラスボスをたおした子が、金をとる。`]],
+      best:[[`自己ベスト ${n}！`,`でも金は81。まだ ${left}もん足りないよ。`],[`記録こうしん、${n}もん。`,`わし、ちょっとだけおどろいた。ちょっとだけね。`],[`ベスト ${n}、やるじゃん。`,`このまま行けば…いや、まだ言わないでおこう。`]],
+      zero:[[`1もん目で？！`,`まだスタートラインじゃよ、${you}。深呼吸してからおいで。`],[`えっ、もうおわり？`,`金のちょうせんは、1もん目から本番じゃよ。`]],
+      early:[[`たった${n}もん？`,`銀のときの${you}はどこへ行ったの？`],[`はやすぎる！`,`${n}もんで終わり。ウォーミングアップじゃないんじゃよ。`],[`まだ序盤じゃよ！`,`金はマラソン。さいしょであわてない。`]],
+      late:[[`おそい！`,`金は考えてからじゃまにあわない。目で見たしゅんかんに答えるんじゃ。`],[`チクタク、アウト。`,`${L}びょうは長い？短い？金の子には長いらしいよ。`],[`時間切れ。`,`九九は「計算」じゃなくて「反しゃ」になるまでやるんじゃ。`],[`手がとまったのう。`,`金メダルの子は、まよわない。`]],
+      easy:[[`${f} で！？`,`金をねらう子が ${f} でまちがえるとは…わし、わらっちゃった。`],[`かんたんな九九ほど、こわい。`,`油だんたいてき。`],[`まさかの ${f}！`,`むずかしい九九は合っておるのに…これが金のわなじゃよ。`]],
+      next:[[`1つずれた！`,`${bad} は ${other} の答え。となりのだんにすべったのう。`],[`おしい、でもダメ。`,`それは ${other}。1つ分ずれただけ…でも金は1つのずれもゆるさない。`],[`となりのへやに入った！`,`${other} = ${bad}。${f} は、その1つとなりじゃよ。`]],
+      swap:[[`数字が入れかわった！`,`${v} を ${bad} って。あわてると数字がひっくりかえるよ。`],[`さかさま！`,`答えはわかっておったのに、指がまちがえたのう。`],[`指がすべった？`,`頭は金、指は銀じゃったのう。`]],
+      close:[[`おしい数字…`,`${v} と ${bad}。近いけど、金では「近い」はまちがいじゃよ。`],[`ニアミス！`,`だいたい合っておる、は金ではゼロ点。`],[`${bad}？ ざんねん、${v}。`,`ちょっとの数のずれが、金と銀を分けるんじゃ。`]],
+      table:[[`それは ${other} の答え！`,`頭の中の九九表で、場所をまちがえたのう。`],[`よその九九がまざった！`,`${bad} は ${other}。${f} は ${v}。`],[`九九の引っこし！`,`${f} の場所に ${other} が住んでたよ。`]],
+      none:[[`それ、九九の答えにない数じゃよ。`,`九九表に ${bad} はないんじゃ。あわてたのう。`],[`？？？`,`${bad} …どこから来たの、その数。`]],
+      near10:[[`あと${left}もん。`,`金はもう見えておる。あとは手をのばすだけ。`],[`おしかった…けど。`,`あと${left}もんのところに、金のかべがあるんじゃ。`],[`ラストスパートでつかまえた！`,`さいごの10もんは、わしがいちばんこわい九九を出しておるんじゃよ。`]],
+      slump:[[`ちょっとつかれた？`,`さいきん、${best}もんまでとどいてないのう。休むのも作戦じゃよ。`],[`あせりが出ておるのう。`,`ゆっくり九九をとなえてから、またおいで。わしはまっておるよ。`],[`休む？つづける？`,`決めるのは${you}。どっちをえらんでも、金への道はつづいておる。`],[`今日はここまでにする？`,`ねむっている間に、頭は九九を整理してくれるんじゃと。明日のきみは今日より速いよ。`],[`空回りしておるかも。`,`一回ほかのゲームで遊んでから来ると、手がかるくなるよ。`]],
+      cheer:[[`金はまだまだ遠い。`,`…でも、${you}ならいつかとどくと、わしは思っておる。`],[`くやしい？`,`くやしいなら、まだのびるってこと。`],[`わしはしっておるよ。`,`${fails}回ちょうせんした子は、もう九九のスピードが前とちがう。`],[`「できない」じゃなくて「まだ」。`,`金は、まだとれていないだけ。`],[`失敗は地図じゃよ。`,`どこを練習すればいいか、ちゃんと教えてくれる。`],[`むずかしいのは、のびているしょうこ。`,`かんたんなことをしても、頭は強くならないんじゃ。`],[`銀をとった日を思い出して。`,`あの日も${R.fails[2]?R.fails[2]+'回':'何回も'}失敗して、それでもとったよね。`]],
+      push:[[`行けると思ったのに！`,`わしも、行けると思っておった。ほんとじゃよ。`],[`行けそうじゃったのう。`,`ここまで来られたんだから、つぎはもっと先まで行ける。`],[`自分を信じて。`,`${n}もん答えた頭は、ちゃんと九九を知っておる。`],[`もう少しだったのに…`,`くやしさは、つぎのちょうせんのエネルギーじゃよ。`],[`いい流れだった！`,`さっきのリズムを思い出して。きみならできる。`],[`ここまで来たのはほんもの。`,`${n}もんれんぞくは、まぐれではできないよ。`],[`手がふるえた？`,`金の前ではだれでもふるえる。それでも進む子が金をとる。`],[`止まったのは1もんだけ。`,`${n}もんは合っておった。そっちを数えよう。`],[`金の門が見えてたよ。`,`つぎは、その門をくぐろう。`],[`あきらめない子が、さいごに勝つ。`,`わしは${you}がゴールする日を、ちょっと楽しみにしておる。`],[`さっきの${you}、かっこよかった。`,`あとは、さいごまで走りきるだけ。`],[`深呼吸。`,`あせらなければ、きみはもっと行ける。`],[`ドキドキした？`,`それは、本気だったしょうこ。`],[`考えすぎないで。`,`九九は頭より先に、指が知っておる。リズムで行こう。`],[`${n}もん、一度もまちがえなかった。`,`それができる子は、もう金の入り口に立っておる。`],[`今の${n}もんは消えないよ。`,`きみの頭にちゃんとのこっておる。つぎはそこからスタート。`],[`金メダルの子も、ここで何回も止まった。`,`止まった数だけ、つよくなるんじゃ。`],[`あと${left}もん分の力は、もうきみの中にある。`,`あとは、さいごまで出しきるだけ。`],[`本番に強い子になろう。`,`さいごの1もんまで、さいしょの1もんと同じ気持ちで。`],[`集中、きれちゃった？`,`つぎは、40もんをこえたら一回だけ深く息をしてみて。`]],
+      prog:[[`前より${gain}もん先まで来た！`,`のびてる。数字はうそをつかないよ。`],[`道のりの${pct}%まで来た。`,`のこりは${left}もん。さいしょのころのきみより、ずっと近い。`],[`さいきんの平きんは${Math.round(avg5)}もん。`,`さいしょのころとくらべてごらん。ちゃんと上がっておるよ。`],[`ベストは${best}もん。`,`金まで、あと${81-best}もん分。1回1回、ちぢまっておる。`]],
+      last:[`行けると思ったのに…`,`あと少しじゃった。`,`自分を信じて。`,`金は、もうそこにある。`,`つぎは、行ける。`,`…おしい。`,`ここまで来たきみなら。`,`もう1回。`,`ゴールは見えておる。`,`まだ終わりじゃない。`,`くやしいのう。でも、近い。`,`金の手ざわり、感じた？`,`あとちょっと、じゃったのう。`,`ここまで来たことが、すごい。`,`もう、手がとどく。`,`きみは、もう金の近くにいる。`,`つぎのきみは、もっと強い。`,`のこり${left}もん。それだけ。`,`わし、本気であせったよ。`,`ゴールが、きみをまっておる。`,`ふるえるほど、本気じゃったのう。`,`あきらめるには、近すぎる。`,`深呼吸して、もう一度。`,`金は、にげない。`,`きみなら、とどく。`,`今日いちばん、かがやいてた。`,`この${n}もんは、ほんもの。`,`くやしさは、金の材料。`,`ゴールテープ、見えてたよ。`,`さいごの1歩、つぎにとっておこう。`],
+      tease:[[`金？まだまだじゃな。`,`銀で満足してもいいんじゃよ？ほっほっ。`],[`金はいちばんの子だけ。`,`きみはいちばん？それとも2番？`],[`わしの勝ち！`,`金メダルはわしが守っておるよ。うばえるものならうばってみな。`],[`金メダルはまだまだ遠い。`,`${fails}回目のちょうせんも、わしの勝ち。`],[`ざんねーん！`,`金のゴールは、きみが思っているより遠いよ。`],[`ほっほう。`,`ここまで来られる子は少ない。でも金をとる子はもっと少ない。`]]
     };
     let c;
     if(left<=10&&fails>1){list=[[rot(L3.last),'']];}else{
@@ -558,7 +556,7 @@ function countHtml(){return st.say&&performance.now()-st.sayAt<SAYMS?`<span clas
 let wordT=0;
 function flashWord(){clearTimeout(wordT);if(!st.say)return;const left=SAYMS-(performance.now()-st.sayAt);if(left<=0){st.say='';return;}
   wordT=setTimeout(()=>{st.say='';const e=$('cnt');if(e&&st.ph==='play')e.innerHTML=countHtml();},left);}
-function rider(){return`<svg viewBox="0 0 40 30" aria-hidden="true"><ellipse cx="16" cy="18" rx="11" ry="8" fill="#1f2430"/><circle cx="25" cy="12" r="7" fill="#1f2430"/><path d="M30 10L40 13L30 15Z" fill="#f2c14e"/><path d="M22 6C24 1 30 1 32 5Z" fill="#f2c14e"/><circle cx="27" cy="11" r="1.8" fill="#fff"/><path d="M6 18L0 24L8 22Z" fill="#f4f4f4"/></svg>`;}
+function rider(){return`<svg viewBox="0 0 40 30" aria-hidden="true"><path d="M10 9L8 2L15 7ZM30 9L32 2L25 7Z" fill="#7a4e33"/><ellipse cx="20" cy="17" rx="12" ry="12" fill="#9b6643"/><ellipse cx="20" cy="21" rx="7" ry="7" fill="#f3dcb8"/><circle cx="15.5" cy="13" r="4" fill="#fff"/><circle cx="24.5" cy="13" r="4" fill="#fff"/><circle cx="16" cy="13.5" r="2" fill="#273449"/><circle cx="24" cy="13.5" r="2" fill="#273449"/><path d="M18.5 17H21.5L20 19.5Z" fill="#f2a93b"/></svg>`;}
 function clock(L){return`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="44" r="30" fill="#fff" stroke="#2a9d8f" stroke-width="6"/><rect x="34" y="4" width="12" height="8" rx="3" fill="#2a9d8f"/><path d="M40 44V24" stroke="#273449" stroke-width="5" stroke-linecap="round"/><path d="M40 44L54 52" stroke="#e63946" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="44" r="4" fill="#273449"/></svg>`;}
 function medalSvg(m,dim){
   const c=dim?'#d6e6f5':MC[m];
@@ -584,7 +582,7 @@ function stage(fresh){
     return;}
   const g=TIERS[st.t].goal,L=TIERS[st.t].limit(st.n);
   if(st.ph==='play'){
-    el.innerHTML=`<div class="track">${track(st.n,g,st.t)}</div>${hearts()}<div class="qcard">${st.a} × ${st.b} = <span class="box on">${st.input||'&nbsp;'}</span></div>${L?`<div class="tbar" aria-hidden="true"><div class="fill" id="bar"><span class="rider">${rider()}</span></div></div>`:''}<div class="count" id="cnt">${countHtml()}</div>`;
+    el.innerHTML=`<div class="track">${track(st.n,g,st.t)}</div>${hearts()}<div class="qcard">${st.a} × ${st.b} = <span class="box on">${st.input||'&nbsp;'}</span></div>${st.t===3&&L?`<div class="secs${st.chg?' chg':''}">${T.secs(L)}</div>`:''}${L?`<div class="tbar" aria-hidden="true"><div class="fill" id="bar"><span class="rider">${rider()}</span></div></div>`:''}<div class="count" id="cnt">${countHtml()}</div>`;
     flashWord();
     if(L){const bar=$('bar'),gone=fresh?0:Math.min(L,(performance.now()-st.t0)/1000);bar.style.animationDuration=L+'s';bar.style.animationDelay=(-gone)+'s';}
     return;}
@@ -614,20 +612,23 @@ function render(fresh){
   if(say!==lastSay&&!calm){lastSay=say;const b=$('bird');b.classList.add('talking');clearTimeout(talkT);talkT=setTimeout(()=>b.classList.remove('talking'),1400);}
 }
 const pname=()=>{const p=window.KK&&KK.player();return p?p.name.replace(/[<>&"]/g,''):'';};
-function cert(){const d=R.goldDate?new Date(R.goldDate+'T12:00:00').toLocaleDateString('ja-JP',{day:'numeric',month:'long',year:'numeric'}):'';
-  return`<div class="cert"><div class="crown">${crown()}</div><p class="ct">${T.champ}</p><p class="cn">${pname()||'チャンピオン'}</p><p class="cd">81もんれんぞくせいかい · ${d}</p></div>`;}
-function crown(){return`<svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 34L8 8L22 22L32 4L42 22L56 8L60 34Z" fill="#ffb703" stroke="#b47b00" stroke-width="2"/><circle cx="32" cy="4" r="3.5" fill="#e63946"/><circle cx="8" cy="8" r="3" fill="#4aa3df"/><circle cx="56" cy="8" r="3" fill="#2fa86b"/><rect x="4" y="31" width="56" height="7" rx="2" fill="#e0a100"/></svg>`;}
+function kan(n){const D='〇一二三四五六七八九';if(n>=1000)return String(n).split('').map(d=>D[+d]).join('');return(n>=20?D[Math.floor(n/10)]:'')+(n>=10?'十':'')+(n%10?D[n%10]:'');}
+function cert(){const d=R.goldDate?new Date(R.goldDate+'T12:00:00'):null,ds=d?`${kan(d.getFullYear())}年${kan(d.getMonth()+1)}月${kan(d.getDate())}日`:'';
+  return`<div class="cert tate"><p class="tt">賞　状</p><p class="tn">${pname()||'チャンピオン'}　どの</p><p class="tb">あなたは　九九の金メダルに</p><p class="tb">ちょうせんし　八十一もんを</p><p class="tb">れんぞくで　正かいしました</p><p class="tb">よって　ここに</p><p class="tb">九九チャンピオンを　しょうします</p><p class="td">${ds}</p><p class="tf">九九のアプリ　ホー先生</p></div>`;}
+function crown(){return`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 8H48V22C48 34 40 40 32 40C24 40 16 34 16 22Z" fill="#ffb703" stroke="#b47b00" stroke-width="2"/><path d="M16 12H6Q6 28 20 30M48 12H58Q58 28 44 30" fill="none" stroke="#e0a100" stroke-width="4" stroke-linecap="round"/><path d="M22 12V22Q22 30 28 34" fill="none" stroke="#fff3c4" stroke-width="3" stroke-linecap="round" opacity=".8"/><rect x="28" y="40" width="8" height="8" fill="#e0a100"/><path d="M20 48H44L46 56H18Z" fill="#b47b00"/><rect x="14" y="56" width="36" height="6" rx="2" fill="#7a5200"/><path d="M32 14l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" fill="#fff"/></svg>`;}
+function hanamaru(){const N=9,R=40,c=60;let d='';for(let i=0;i<=N;i++){const a=i/N*Math.PI*2-Math.PI/2,x=(c+Math.cos(a)*R).toFixed(1),y=(c+Math.sin(a)*R).toFixed(1);d+=i?`A14 14 0 0 1 ${x} ${y}`:`M${x} ${y}`;}
+  return`<svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="#e63946" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/><path d="M60 60m-5 0a5 5 0 1 1 10 0a11 11 0 1 1 -22 0a17 17 0 1 1 34 0a23 23 0 1 1 -46 0"/></g></svg>`;}
 /* flying birds for the party */
 function flyer(kind,i){
-  const B={kokomo:['#1f2430','#f2c14e','#f4f4f4'],paradise:['#ffb703','#e85d04','#ffe8a3'],parrot:['#2fa86b','#e63946','#4aa3df']}[kind];
-  return`<svg viewBox="0 0 80 50" aria-hidden="true"><g class="wing"><path d="M30 24C24 6 12 2 4 6C14 10 20 18 26 26Z" fill="${B[0]}" opacity=".9"/></g><ellipse cx="38" cy="28" rx="16" ry="10" fill="${B[0]}"/><path d="M22 28C12 30 6 38 2 44C12 40 18 36 24 32Z" fill="${B[2]}"/><circle cx="54" cy="22" r="8" fill="${B[0]}"/><path d="M60 20L76 24L60 27Z" fill="${B[1]}"/><circle cx="56" cy="20" r="2" fill="#fff"/><circle cx="56.5" cy="20" r="1.1" fill="#273449"/>${kind==='paradise'?'<path d="M24 30C14 44 8 48 0 50M26 32C18 46 14 50 8 50" stroke="#e85d04" stroke-width="2" fill="none"/>':''}<g class="wing w2"><path d="M40 24C40 8 50 2 58 4C50 10 46 18 44 26Z" fill="${B[0]}"/></g></svg>`;
+  const B={owl:['#9b6643','#f2a93b','#f3dcb8'],crane:['#f4f6f8','#c9b88a','#273449'],sparrow:['#a8764e','#3a2a20','#f1e3cc']}[kind];
+  return`<svg viewBox="0 0 80 50" aria-hidden="true"><g class="wing"><path d="M30 24C24 6 12 2 4 6C14 10 20 18 26 26Z" fill="${B[0]}" opacity=".9"/></g><ellipse cx="38" cy="28" rx="16" ry="10" fill="${B[0]}"/><path d="M22 28C12 30 6 38 2 44C12 40 18 36 24 32Z" fill="${B[2]}"/><circle cx="54" cy="22" r="8" fill="${B[0]}"/><path d="M60 20L76 24L60 27Z" fill="${B[1]}"/><circle cx="56" cy="20" r="2" fill="#fff"/><circle cx="56.5" cy="20" r="1.1" fill="#273449"/>${kind==='crane'?'<path d="M48 18Q52 10 58 14" stroke="#e63946" stroke-width="3" fill="none"/><path d="M50 22Q48 28 44 30" stroke="#273449" stroke-width="4" fill="none"/>':''}<g class="wing w2"><path d="M40 24C40 8 50 2 58 4C50 10 46 18 44 26Z" fill="${B[0]}"/></g></svg>`;
 }
 function celebrate(m){
   sfx(m===3?'gold':m===2?'silver':'fan');
   const o=document.createElement('div');o.className='party p'+m;o.style.setProperty('--mc',MC[m]);
-  const kinds=m===1?['kokomo','kokomo','kokomo']:m===2?['kokomo','paradise','kokomo','paradise','parrot']:['kokomo','paradise','parrot','paradise','kokomo','parrot','paradise','kokomo'];
+  const kinds=m===1?['owl','sparrow','owl']:m===2?['owl','crane','sparrow','crane','owl']:['owl','crane','sparrow','crane','owl','sparrow','crane','owl'];
   const birds=kinds.map((k,i)=>`<div class="flyx" style="top:${8+((i*37)%70)}%;animation-duration:${3.2+(i%3)*0.9}s;animation-delay:${i*.35}s;${i%2?'animation-direction:reverse;':''}"><div class="flyy" style="animation-delay:${i*.2}s"><div style="${i%2?'transform:scaleX(-1)':''}">${flyer(k,i)}</div></div></div>`).join('');
-  o.innerHTML=`${m>1?'<div class="rays"></div>':''}${birds}<div class="pbox">${m===3?`<div class="crown big">${crown()}</div>`:''}<div class="pm">${medalSvg(m)}</div><p class="pt">${MN[m]} medal!</p>${pname()?`<p class="pn">${pname()}</p>`:''}${m===3?`<p class="pc">${T.champ}</p>`:''}<p class="tap">${T.tapgo}</p></div>`;
+  o.innerHTML=`${m>1?'<div class="rays"></div>':''}${birds}${calm?'':`<div class="tnk"><svg viewBox="0 0 80 80" aria-hidden="true">${TANUKI}</svg></div>`}<div class="pbox">${m===3?`<div class="crown big">${crown()}</div>`:''}${m===1?`<div class="hana">${hanamaru()}</div>`:''}<div class="pm">${medalSvg(m)}</div><p class="pt">${MN[m]}メダル！</p>${pname()?`<p class="pn">${pname()}</p>`:''}${m===3?`<p class="pc">${T.champ}</p>`:''}<p class="tap">${T.tapgo}</p></div>`;
   document.body.appendChild(o);
   const boom=()=>{if(!o.isConnected)return;const x=10+Math.random()*80,y=10+Math.random()*50;burst(x,y,m===3?36:24);};
   const n=m===1?3:m===2?8:16;for(let i=0;i<n;i++)setTimeout(boom,300+i*(m===3?380:500));
@@ -644,7 +645,7 @@ function burst(x,y,n){
     fx.appendChild(e);setTimeout(()=>e.remove(),1300);}
   sfx('boom');
 }
-function toast(m){const t=document.createElement('div');t.className='toast';t.style.setProperty('--mc',MC[m]);t.innerHTML=medalSvg(m)+`${MN[m]} medal!`;document.body.appendChild(t);setTimeout(()=>t.remove(),1900);}
+function toast(m){const t=document.createElement('div');t.className='toast';t.style.setProperty('--mc',MC[m]);t.innerHTML=medalSvg(m)+`${MN[m]}メダル！`;document.body.appendChild(t);setTimeout(()=>t.remove(),1900);}
 function ok(){if(st.ph!=='play'||st.input==='')return;if(+st.input===st.a*st.b)correct();else miss('wrong');}
 function press(k){
   if(st.ph!=='play'||st.judging)return;
@@ -676,6 +677,8 @@ const SFX={
   gold:()=>{[[523,0],[523,.15],[523,.3],[659,.45],[784,.75],[659,1.05],[784,1.2],[1047,1.5],[1319,1.8],[1568,2.1]].forEach(([f,t])=>{tone(f,t,.35,'triangle',.17);tone(f/2,t,.35,'sine',.08);});},
   fan:()=>{[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.11,.22,'triangle',.16));}
 };
+if(window.KK&&KK.JS){SFX.good=KK.JS.suzu;SFX.try=KK.JS.poko;}
+if(window.KK&&KK.JS){const g0=SFX.gold;SFX.gold=()=>{KK.JS.taiko(0);KK.JS.taiko(.42);KK.JS.taiko(.62);setTimeout(g0,1100);};}
 function sfx(n){if(soundOn&&SFX[n])SFX[n]();}
 function sndIcon(){const b=$('snd');b.setAttribute('aria-pressed',soundOn);b.setAttribute('aria-label',soundOn?'音あり':'音なし');b.innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="var(--soft)"/>${soundOn?'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 9l5 6M21 9l-5 6" stroke="var(--soft)" stroke-width="2" stroke-linecap="round"/>'}</svg>`;}
 function cheer(n){
@@ -704,6 +707,11 @@ $('snd').addEventListener('click',()=>{soundOn=!soundOn;try{localStorage.setItem
 sndIcon();
 render();
 /* debug: jump close to the end of a run to test the medal scenes */
+/* debug: a wrong or late answer does not stop the run (only while the debug button is on) */
+function noStop(){try{return !!document.querySelector('.kkd-btn')&&sessionStorage.getItem('kk-nostop')==='1';}catch(e){return false;}}
+function noStopBadge(){let e=document.getElementById('nostop');if(noStop()){if(!e){e=document.createElement('div');e.id='nostop';e.textContent='まちがえても進む：ON';e.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(46px + env(safe-area-inset-top));z-index:60;background:#c00;color:#fff;font:700 12px system-ui,sans-serif;padding:3px 10px;border-radius:8px;pointer-events:none';document.body.appendChild(e);}}else if(e)e.remove();}
+setTimeout(noStopBadge,50);
+if(window.KK&&KK.dbgAdd)KK.dbgAdd('まちがえても進む（ON/OFF）',()=>{try{sessionStorage.setItem('kk-nostop',noStop()?'0':'1');}catch(e){}noStopBadge();});
 if(window.KK&&KK.dbgAdd)KK.dbgAdd('ラスト2もんへジャンプ',()=>{if(st.ph==='play'||st.ph==='rest'){st.n=TIERS[st.t].goal-2;st.lastL=TIERS[st.t].limit(st.n);render();}});
 }
 </script>
