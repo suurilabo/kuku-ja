@@ -87,21 +87,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
 <body>
 <main>
   <div class="top"><h1>九九</h1><button type="button" class="inst hide" id="inst"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v7M9 11l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ホーム画面に追加</button></div>
-  <div class="talk"><svg class="bird" id="bird" width="72" height="72" viewBox="0 0 80 80" aria-hidden="true">
-          <g class="body">
-            <path d="M18 52C6 62 4 74 10 78C12 70 18 64 26 60Z" fill="#e85d04"/>
-            <path d="M22 56C16 70 20 78 26 79C24 70 28 64 32 60Z" fill="#ff7a59"/>
-            <ellipse cx="42" cy="50" rx="22" ry="20" fill="#ffb703"/>
-            <ellipse cx="46" cy="56" rx="13" ry="11" fill="#ffe8a3"/>
-            <path d="M30 46C34 36 46 40 44 50C38 52 32 50 30 46Z" fill="#f28c00"/>
-            <circle cx="50" cy="28" r="16" fill="#ffb703"/>
-            <path d="M46 13C44 6 48 3 50 4C50 8 50 10 49 13ZM52 12C53 5 58 4 59 6C57 9 55 11 53 13ZM43 15C38 9 40 6 42 6C44 9 45 12 45 15Z" fill="#e85d04"/>
-            <circle cx="55" cy="26" r="5.5" fill="#273449"/>
-            <circle cx="57" cy="24" r="1.8" fill="#fff"/>
-            <path d="M63 28L77 33L63 34Z" fill="#f28c00"/><path class="jaw" d="M63 34L74 34.5L63 39Z" fill="#e07800"/>
-            <circle cx="48" cy="34" r="3.5" fill="#ff8fa3" opacity=".7"/>
-          </g>
-        </svg><p class="bubble" id="say" aria-live="polite"></p></div>
+  <div class="talk"><svg class="bird kang" id="bird" width="72" height="72" viewBox="0 0 80 80" aria-hidden="true"><g class="body"><ellipse cx="40" cy="76" rx="20" ry="3.5" fill="#000" opacity=".08"/><path d="M19 29L13 10L29 21Z" fill="#7a4e33"/><path d="M61 29L67 10L51 21Z" fill="#7a4e33"/><ellipse cx="40" cy="47" rx="24" ry="27" fill="#9b6643"/><path d="M17 44Q8 58 20 68Q23 55 23 46Z" fill="#7a4e33"/><path d="M63 44Q72 58 60 68Q57 55 57 46Z" fill="#7a4e33"/><ellipse cx="40" cy="57" rx="15" ry="15" fill="#f3dcb8"/><path d="M33 53q3 3 6 0M41 53q3 3 6 0M37 60q3 3 6 0" stroke="#c9a47a" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="33" rx="22" ry="17" fill="#c98f60"/><circle cx="31" cy="33" r="8.5" fill="#fff"/><circle cx="49" cy="33" r="8.5" fill="#fff"/><circle cx="32" cy="34" r="4.2" fill="#273449"/><circle cx="33.3" cy="32.5" r="1.3" fill="#fff"/><circle cx="48" cy="34" r="4.2" fill="#273449"/><circle cx="49.3" cy="32.5" r="1.3" fill="#fff"/><circle cx="31" cy="33" r="9.5" fill="none" stroke="#4a3020" stroke-width="1.8"/><circle cx="49" cy="33" r="9.5" fill="none" stroke="#4a3020" stroke-width="1.8"/><path d="M38.4 32Q40 30.4 41.6 32" fill="none" stroke="#4a3020" stroke-width="1.8"/><path d="M36.5 41H43.5L40 45.5Z" fill="#f2a93b"/><path class="jaw" d="M37.5 44H42.5L40 48Z" fill="#d9831c"/><circle cx="25" cy="42" r="3" fill="#ff8fa3" opacity=".55"/><circle cx="55" cy="42" r="3" fill="#ff8fa3" opacity=".55"/><path d="M31 73l-3 3.5M33.5 73.5v3.5M36 73l3 3.5M44 73l-3 3.5M46.5 73.5v3.5M49 73l3 3.5" stroke="#e0962e" stroke-width="2" stroke-linecap="round"/><g class="acc"></g></g></svg><p class="bubble" id="say" aria-live="polite"></p></div>
 
   <section id="pick">
     <div class="players" id="players"></div>
@@ -128,9 +114,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const ICON={whatis:['#2fa86b','?'],build:['#ff7a59','2×'],split:['#4aa3df','✂'],secrets:['#a66cff','9×9'],cards:['#1f7a50','♣']};
-const HELLO=['こんにちは！<b>なんてよんだらいい？</b>'];
-const BACK=[n=>`<b>${n}</b>、おかえり！まってたよ！`,n=>`<b>${n}</b>、こんにちは！あいたかったよ。あそぼう！`,n=>`<b>${n}</b>、来てくれたんだね！うれしいな。`];
-const NEW=n=>`<b>${n}</b>、はじめまして！なにであそぶ？`;
+const HELLO=['こんにちは！わしはホー先生じゃ。<b>なんてよんだらいいかのう？</b>'];
+const BACK=[n=>`<b>${n}</b>、おかえり！まっておったぞ！`,n=>`<b>${n}</b>、こんにちは！あいたかったぞ。さあ、あそぼう！`,n=>`<b>${n}</b>、来てくれたんじゃな！うれしいのう。`];
+const NEW=n=>`<b>${n}</b>、はじめまして！わしはホー先生じゃ。なにであそぶ？`;
 const any=a=>a[Math.floor(Math.random()*a.length)];
 function say(h){$('say').innerHTML=h;const b=$('bird');b.classList.remove('talk');void b.getBoundingClientRect();b.classList.add('talk');}
 const SUB={whatis:'まずはここから：同じ数ずつと ×',build:'1つ分ずつふやして九九をつくる',split:'九九を知っている九九に分けて考える',secrets:'九九表のきまりを見つける',cards:'どっちが大きい？友だちとも対戦'};
@@ -140,9 +126,9 @@ function pick(){
   const P=KK.db.players;
   $('players').innerHTML=P.map(p=>`<div class="prow"><button class="pl" data-id="${p.id}"><span class="dot" style="background:${p.color}"></span><span class="prank">${KK.badge(KK.rankOf(p.id),26)}</span><span class="n">${KK.medalOf(p.id)===3?'<span class="crown">'+CROWN+'</span>':''}${esc(p.name)}</span>${medalRow(p.id)}<small>★ ${KK.total(p.id)}</small></button><button class="del" data-del="${p.id}" aria-label="${esc(p.name)}を消す">×</button></div>`).join('')+`<button class="pl add" id="add">+ 新しい人</button>`;
   if(!P.length){say(HELLO[0]);openNew();}
-  else say('こんにちは！<b>きょうはだれかな？</b>名前をタップしてね。');
+  else say('こんにちは！<b>きょうはだれかのう？</b>名前をタップしておくれ。');
 }
-function openNew(){if(KK.db.players.length)say('はじめまして！<b>なんてよんだらいい？</b>');$('new').classList.remove('hide');const a=$('add');if(a)a.classList.add('hide');$('name').value='';cols();$('name').focus();}
+function openNew(){if(KK.db.players.length)say('はじめまして！<b>なんてよんだらいいかのう？</b>');$('new').classList.remove('hide');const a=$('add');if(a)a.classList.add('hide');$('name').value='';cols();$('name').focus();}
 function cols(){$('cols').innerHTML=KK.COLORS.map(c=>`<button style="background:${c}" data-c="${c}" aria-pressed="${c===color}" aria-label="色"></button>`).join('');}
 function rankCard(p){
   const r=KK.rankOf(p.id),nx=KK.nextOf(p.id);
@@ -150,7 +136,7 @@ function rankCard(p){
 }
 function ladder(){
   const p=KK.player();if(!p)return;const r=KK.rankOf(p.id);
-  $('ladder').innerHTML=`<div class="sheet"><h3>級</h3><p>15級からスタート。どのゲームの★も数えるよ。ルーキー → クラブの選手 → エース → 日本代表。1級はキャプテン！</p><ol>${KK.RANKS.map(([q,need])=>`<li class="${q===r?'now':q>r?'got':''}">${KK.badge(q,30)}<span>${q}級 <em class="rn">${KK.rankName(q)}</em></span><small>★ ${need}${q<=5?' · どのゲームも3★':q<=10?' · 3つのゲーム':q<=14?' · 2つのゲーム':''}</small></li>`).join('')}</ol><p style="margin-top:12px;text-align:center"><button class="btn main" id="lclose">OK</button></p></div>`;
+  $('ladder').innerHTML=`<div class="sheet"><h3>級</h3><p>15級ルーキーからスタート。どのゲームの★も数えるよ。級が1つ上がるごとに、名前も変わるよ。1級はレジェンド！</p><ol>${KK.RANKS.map(([q,need])=>`<li class="${q===r?'now':q>r?'got':''}">${KK.badge(q,30)}<span>${q}級 <em class="rn">${KK.rankName(q)}</em></span><small>★ ${need}${q<=5?' · どのゲームも3★':q<=10?' · 3つのゲーム':q<=14?' · 2つのゲーム':''}</small></li>`).join('')}</ol><p style="margin-top:12px;text-align:center"><button class="btn main" id="lclose">OK</button></p></div>`;
   $('ladder').classList.remove('hide');
   const now=$('ladder').querySelector('.now');if(now)now.scrollIntoView({block:'center'});
 }
@@ -168,11 +154,11 @@ function menu(how){
     const isNew=g.id!=='whatis'&&!seen[g.id];if(isNew)fresh.push(g.name);
     return`<a href="${g.path}" data-g="${g.id}"><span class="ic" style="background:${bg}">${t}</span><span style="flex:1;min-width:0"><b>${g.name}${isNew?' <em class="new">NEW</em>':''}</b><small>${SUB[g.id]}</small><span class="bar"><i style="width:${Math.round(100*s/g.max)}%"></i></span></span><span class="st">★ ${s}/${g.max}</span></a>`;}).join('')+medalCard(p);
   if(KK.isOpen(p.id,'medal')&&!seen.medal)fresh.push('メダルにちょうせん');
-  if(fresh.length)say(`<b>${n}</b>、新しいゲームがひらいたよ：<b>${fresh.join('、')}</b>！`);
+  if(fresh.length)say(`<b>${n}</b>、新しいゲームがひらいたぞ：<b>${fresh.join('、')}</b>！`);
   else if(!KK.isOpen(p.id,'build'))say(how==='new'?NEW(n)+' まずは<b>かけ算ってなに？</b>から。':`<b>${n}</b>、<b>かけ算ってなに？</b>であそぼう！`);
 }
 const LOCK='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="#fff"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#fff" stroke-width="2.4"/></svg>';
-const CROWN='<svg viewBox="0 0 64 40" width="30" height="19" aria-label="チャンピオン"><path d="M4 34L8 8L22 22L32 4L42 22L56 8L60 34Z" fill="#ffb703" stroke="#b47b00" stroke-width="2"/><rect x="4" y="31" width="56" height="7" rx="2" fill="#e0a100"/></svg>';
+const CROWN='<svg viewBox="0 0 64 64" width="26" height="26" aria-label="チャンピオン"><path d="M16 8H48V22C48 34 40 40 32 40C24 40 16 34 16 22Z" fill="#ffb703" stroke="#b47b00" stroke-width="2"/><path d="M16 12H6Q6 28 20 30M48 12H58Q58 28 44 30" fill="none" stroke="#e0a100" stroke-width="4" stroke-linecap="round"/><rect x="28" y="40" width="8" height="8" fill="#e0a100"/><path d="M20 48H44L46 56H18Z" fill="#b47b00"/><rect x="14" y="56" width="36" height="6" rx="2" fill="#7a5200"/></svg>';
 function medalRow(id){const m=KK.medalOf(id);return m?`<span class="mrow" aria-label="${KK.MEDALS[m]}メダル">${[1,2,3].filter(i=>i<=m).map(i=>`<i style="background:${MCOL[i]}"></i>`).join('')}</span>`:'';}
 const MCOL=['#d6e6f5','#cd7f32','#9aa5b1','#ffb703'];
 function medalIcon(m){return`<svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true"><path d="M18 2h10l6 20h-10zM42 2h-10l-6 20h10z" fill="${m?'#c8102e':'#c4d4e4'}"/><circle cx="30" cy="38" r="18" fill="${MCOL[m]}"/><circle cx="30" cy="38" r="12" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2"/></svg>`;}

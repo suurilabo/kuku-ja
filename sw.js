@@ -1,5 +1,5 @@
 /* Keeps the app working without internet: pages are saved the first time they load. */
-const CACHE='kuku-ja-v2';
+const CACHE='kuku-ja-v3';
 const FILES=['./','index.html','store.js','manifest.json','icon-192.png','icon-512.png',
   'what-is/index.html','build-table/index.html','split-dots/index.html','secrets/index.html','cards/index.html','medal/index.html'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});

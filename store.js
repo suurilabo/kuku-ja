@@ -58,21 +58,22 @@
       o.innerHTML=`<div class="kkr-box"><p class="kkr-top">${from>20?'はじめての級！':KK.rankName(now)!==KK.rankName(from)?KK.rankName(now)+'になった！':'級が上がった！'}</p><div class="kkr-b">${KK.badge(now,120)}</div><p class="kkr-t">${now}級</p><p class="kkr-nm">${KK.rankName(now)}</p>${name?`<p class="kkr-n">${name}</p>`:''}<p class="kkr-s">${now>1?`つぎは ${now-1}級 · ${KK.rankName(now-1)}`:'いちばん上の級になった！'}</p><p class="kkr-tap">タップしてつづける</p></div>`;
       if(!document.getElementById('kkr-css')){const s=document.createElement('style');s.id='kkr-css';s.textContent=`.kkrank{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,#fff8df 0%,#ffe6a6 45%,#14202b 100%);cursor:pointer;font-family:Fredoka,'M PLUS Rounded 1c',system-ui,sans-serif;text-align:center;color:#273449}.kkr-top{margin:0;font:800 18px Nunito,'M PLUS Rounded 1c',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b47b00}.kkr-t{margin:4px 0 0;font-weight:600;font-size:clamp(40px,12vw,60px);line-height:1}.kkr-nm{margin:2px 0 0;font-weight:600;font-size:26px;color:#ce1126}.kkr-n{margin:4px 0 0;font-weight:600;font-size:28px;color:#62708a}.kkr-s{margin:10px 0 0;font:700 16px Nunito,'M PLUS Rounded 1c',system-ui,sans-serif;color:#62708a}.kkr-tap{margin:14px 0 0;font:700 14px Nunito,'M PLUS Rounded 1c',system-ui,sans-serif;color:#fff;opacity:.9}@media(prefers-reduced-motion:no-preference){.kkr-b{animation:kkrIn .9s cubic-bezier(.2,1.6,.4,1) both}@keyframes kkrIn{from{transform:scale(.2) rotate(-200deg);opacity:0}to{transform:none;opacity:1}}.kkr-t,.kkr-n{animation:kkrUp .5s .45s both}@keyframes kkrUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}}`;document.head.appendChild(s);}
       const show=()=>{document.body.appendChild(o);
-        try{const a=new (window.AudioContext||window.webkitAudioContext)();[523,659,784,1047,1319].forEach((f,i)=>{const os=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.12;os.type='triangle';os.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);os.connect(g).connect(a.destination);os.start(t);os.stop(t+.35);});}catch(e){}
+        try{KK.JS.hyoshigi();}catch(e){}
+        try{const a=new (window.AudioContext||window.webkitAudioContext)();[523,659,784,1047,1319].forEach((f,i)=>{const os=a.createOscillator(),g=a.createGain(),t=a.currentTime+.5+i*.12;os.type='triangle';os.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.16,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);os.connect(g).connect(a.destination);os.start(t);os.stop(t+.35);});}catch(e){}
         let ok=false;setTimeout(()=>ok=true,1200);o.addEventListener('click',()=>{if(ok)o.remove();});};
       /* wait a moment so the game's own "well done" shows first */
       setTimeout(show,1800);
     },
     /* first visit to a game: its animal says what to do, then flies away */
     INTRO:{
-      whatis:{who:'クスクスのカプル',title:'かけ算ってなに？',goal:'× のいみを見つけよう。',how:['1つ分の数は同じかな？','同じ数ずつ分けてみよう。','× をつかって式に書こう。'],bye:'きみならできる'},
-      build:{who:'ゴクラクチョウのクムル',title:'九九をつくろう',goal:'九九を1つずつつくっていこう。',how:['上でだんをえらぼう。','1つ分をふやそう。','新しい答えを見つけよう。'],bye:'ぜんぶつくろう'},
-      cards:{who:'ワニのプクプク',title:'カードゲーム',goal:'九九カードであそぼう。',how:['どっちが大きい？：大きいカードをえらぶ。','同じ答え：答えが同じカードを2まい見つける。','2人で：友だちと先に5点とったら勝ち。'],bye:'楽しんでね'},
-      split:{who:'キノボリカンガルーのシカウ',title:'分けて考えよう',goal:'むずかしい九九を、知っている九九2つに分けよう。',how:['ボールのあいだをタップして分ける。','赤の部分と黄色の部分を考える。','たして答えを出す。'],bye:'分けてみよう'},
-      secrets:{who:'ヒクイドリのムルク',title:'九九表のひみつ',goal:'九九表にかくれたひみつを見つけよう。',how:['ふえ方：かける数が1ふえると、答えはいくつふえる？','入れかえ：3×4 と 4×3 は同じ答え。','さがそう：九九表で答えを見つける。'],bye:'ぜんぶ見つけよう'},
-      medal:{who:'サイチョウのココモ',title:'メダルにちょうせん',goal:'九九に答えてメダルをとろう。',how:['銅：30もん正かいでとれる。ハートは3つ。','銀と金：時間せいげんあり、まちがえたらおわり！','数字のボタンで答えを入れよう。'],bye:'金をめざせ'},
-      medal2:{who:'サイチョウのココモ',title:'銀メダルのちょうせん',goal:'ここからがほんばんだ！',how:['81もん。','1回まちがえたら、さいしょから。','時間せいげんあり：8びょうから、だんだん速くなる。'],bye:'銀をめざせ'},
-      medal3:{who:'サイチョウのココモ',title:'金メダルのちょうせん',goal:'金がとれるのは九九の名人だけ！',how:['81もん。まちがいはゆるされない。','時間は5びょうからスタート。','さいごはたったの2びょう！'],bye:'金をめざせ'}
+      whatis:{who:'モモンガのモモ',title:'かけ算ってなに？',goal:'× のいみを見つけよう。',how:['1つ分の数は同じかな？','同じ数ずつ分けてみよう。','× をつかって式に書こう。'],bye:'きみならできる'},
+      build:{who:'タンチョウのツル子',title:'九九をつくろう',goal:'九九を1つずつつくっていこう。',how:['上でだんをえらぼう。','1つ分をふやそう。','新しい答えを見つけよう。'],bye:'ぜんぶつくろう'},
+      cards:{who:'カエルのケロスケ',title:'カードゲーム',goal:'九九カードであそぼう。',how:['どっちが大きい？：大きいカードをえらぶ。','同じ答え：答えが同じカードを2まい見つける。','2人で：友だちと先に5点とったら勝ち。'],bye:'楽しんでね'},
+      split:{who:'ニホンザルのモンタ',title:'分けて考えよう',goal:'むずかしい九九を、知っている九九2つに分けよう。',how:['ボールのあいだをタップして分ける。','赤の部分と黄色の部分を考える。','たして答えを出す。'],bye:'分けてみよう'},
+      secrets:{who:'キツネのコン',title:'九九表のひみつ',goal:'九九表にかくれたひみつを見つけよう。',how:['ふえ方：かける数が1ふえると、答えはいくつふえる？','入れかえ：3×4 と 4×3 は同じ答え。','さがそう：九九表で答えを見つける。'],bye:'ぜんぶ見つけよう'},
+      medal:{who:'フクロウのホー先生',title:'メダルにちょうせん',goal:'九九に答えてメダルをとろう。',how:['銅：30もん正かいでとれる。ハートは3つ。','銀と金：時間せいげんあり、まちがえたらおわり！','数字のボタンで答えを入れよう。'],bye:'金をめざせ'},
+      medal2:{who:'フクロウのホー先生',title:'銀メダルのちょうせん',goal:'ここからがほんばんだ！',how:['81もん。','1回まちがえたら、さいしょから。','時間せいげんあり：8びょうから、だんだん速くなる。'],bye:'銀をめざせ'},
+      medal3:{who:'フクロウのホー先生',title:'金メダルのちょうせん',goal:'金がとれるのは九九の名人だけ！',how:['81もん。まちがいはゆるされない。','時間は5びょうからスタート。','さいごはたったの2びょう！'],bye:'金をめざせ'}
     },
     intro(game,force,done){
       const I=KK.INTRO[game];if(!I)return false;
@@ -184,7 +185,7 @@
       return true;
     },
     /* sports names for the ranks */
-    rankName(r){return r>20?'':r===1?'キャプテン':r<=4?'日本代表':r<=8?'エース':r<=12?'クラブの選手':'ルーキー';},
+    rankName(r){const N=['レジェンド','代表キャプテン','代表のエース','日本代表','キャプテン','得点王','エース','ストライカー','ドリブラー','レギュラー','スタメン','交代選手','ベンチ入り','練習生','ルーキー'];return r>20?'':N[r-1]||'';},
     /* a correct answer scores a try: a small pop and 4 points in the top bar */
     pts:0,
     tryPop(){
@@ -266,6 +267,42 @@ ${dbgExtra.length?`<h4>この画面</h4><p>${dbgExtra.map((x,i)=>btn('x:'+i,x[0]
     document.head.appendChild(s);
     const b=document.createElement('button');b.className='kkd-btn'+(document.getElementById('games')?'':' top');b.type='button';b.textContent='デバッグ';b.onclick=dbgPanel;document.body.appendChild(b);
   }
+
+  /* ---- Japan touches: the season (owl's outfit and a few pictures at the edges) and Japanese sounds ----
+     Spring Apr-May sakura, summer Jun-Aug festival fireworks, autumn Sep-Nov maple leaves, winter Dec-Mar snow.
+     For testing, ?season=spring|summer|autumn|winter in the address picks one. */
+  KK.season=()=>{try{const m=/[?&]season=(spring|summer|autumn|winter)/.exec(location.search);if(m)return m[1];}catch(e){}
+    const n=new Date().getMonth()+1;return n>=4&&n<=5?'spring':n>=6&&n<=8?'summer':n>=9&&n<=11?'autumn':'winter';};
+  KK.ACC={spring:'<g><circle cx="58" cy="17" r="3" fill="#ffc2d4"/><circle cx="62.5" cy="20" r="3" fill="#ffc2d4"/><circle cx="61" cy="25" r="3" fill="#ffc2d4"/><circle cx="55.5" cy="25" r="3" fill="#ffc2d4"/><circle cx="54" cy="20" r="3" fill="#ffc2d4"/><circle cx="58.2" cy="21.4" r="1.6" fill="#f2a93b"/></g>',summer:'<g><path d="M18 22Q40 14 62 22L62 27Q40 19 18 27Z" fill="#fff" stroke="#e63946" stroke-width="1"/><circle cx="40" cy="20" r="3.2" fill="#e63946"/><path d="M60 24l8-3M60 26l8 2" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>',autumn:'<g transform="translate(56 14) rotate(20)"><path d="M0 -8L2 -3L7 -5L5 0L9 2L4 3L5 8L0 5L-5 8L-4 3L-9 2L-5 0L-7 -5L-2 -3Z" fill="#e8582a"/><path d="M0 5V11" stroke="#a33a18" stroke-width="1.4"/></g>',winter:'<g><path d="M20 48Q40 56 60 48L60 54Q40 62 20 54Z" fill="#e63946"/><path d="M50 52L54 68L60 66L56 52Z" fill="#e63946"/><path d="M54 66l1 4M57 65l1 4" stroke="#e63946" stroke-width="1.6"/><path d="M26 51.5L30 53M34 54L38 55M42 55L46 54M50 53L54 51.5" stroke="#fff" stroke-width="1.6" opacity=".7"/></g>'};
+  const MOTIF={
+    spring:c=>`<svg viewBox="-10 -10 20 20"><g fill="${c?'#ffc2d4':'#ffd9e4'}">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-5" rx="3.4" ry="4.6" transform="rotate(${a})"/>`).join('')}</g><circle r="2" fill="#f7a8bf"/></svg>`,
+    summer:c=>`<svg viewBox="-10 -10 20 20"><g stroke="${c?'#ffb703':'#ff8fa3'}" stroke-width="1.4" stroke-linecap="round">${[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>`<path d="M0 -3.5V-8.5" transform="rotate(${a})"/>`).join('')}</g><circle r="1.6" fill="${c?'#ffb703':'#ff8fa3'}"/></svg>`,
+    autumn:c=>`<svg viewBox="-10 -10 20 20"><path d="M0 -8L2 -3L7 -5L5 0L9 2L4 3L5 8L0 5L-5 8L-4 3L-9 2L-5 0L-7 -5L-2 -3Z" fill="${c?'#e8582a':'#f2a93b'}"/><path d="M0 5V10" stroke="#a33a18" stroke-width="1"/></svg>`,
+    winter:c=>`<svg viewBox="-10 -10 20 20"><g stroke="${c?'#9cc7e6':'#b9d8ee'}" stroke-width="1.5" stroke-linecap="round">${[0,60,120].map(a=>`<path d="M0 -8V8M-2.5 -6L0 -3.5L2.5 -6M-2.5 6L0 3.5L2.5 6" transform="rotate(${a})"/>`).join('')}</g></svg>`
+  };
+  function seasonDress(){
+    const sn=KK.season();
+    document.querySelectorAll('svg .acc').forEach(g=>{if(!g.firstChild)g.innerHTML=KK.ACC[sn];});
+    if(document.getElementById('kkseason'))return;
+    const P=[[3,7,26],[91,5,22],[95,24,18],[2,33,18],[94,52,24],[3,62,20],[92,82,20],[4,90,24]];
+    const calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const o=document.createElement('div');o.id='kkseason';o.setAttribute('aria-hidden','true');
+    o.innerHTML=`<style>#kkseason{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:-1}#kkseason i{position:absolute;display:block;opacity:.55}#kkseason svg{width:100%;height:100%;display:block}${calm?'':'#kkseason i{animation:kksw 5s ease-in-out infinite alternate}@keyframes kksw{from{transform:rotate(-12deg) translateY(0)}to{transform:rotate(12deg) translateY(6px)}}'}</style>`+P.map(([x,y,w],i)=>`<i style="left:${x}%;top:${y}%;width:${w}px;height:${w}px;margin-left:-${w/2}px;animation-delay:-${i*.7}s">${MOTIF[sn](i%2)}</i>`).join('');
+    document.body.insertBefore(o,document.body.firstChild);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',seasonDress);else seasonDress();
+  /* Japanese sounds: bell (right), wooden "poko" (wrong), clappers (rank up), big drum (gold) */
+  KK.JS=(()=>{
+    const ac=()=>{try{return KK._ac||(KK._ac=new (window.AudioContext||window.webkitAudioContext)());}catch(e){return null;}};
+    const osc=(f,t0,dur,vol,type,f2)=>{const a=ac();if(!a)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.02);};
+    const noise=(t0,dur,vol,freq,q,type)=>{const a=ac();if(!a)return;const t=a.currentTime+t0,n=Math.floor(a.sampleRate*dur),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);const s=a.createBufferSource();s.buffer=b;const fl=a.createBiquadFilter();fl.type=type||'bandpass';fl.frequency.value=freq;fl.Q.value=q||1;const g=a.createGain();g.gain.value=vol;s.connect(fl);fl.connect(g);g.connect(a.destination);s.start(t);};
+    return{
+      suzu:()=>{[0,.11].forEach((d,j)=>{[2093,2637,3136,4186].forEach((f,i)=>osc(f*(1+(j?.012:0)),d+i*.004,.42-i*.06,.07-i*.012));});},
+      poko:()=>{osc(780,0,.13,.32,'sine',470);noise(0,.03,.25,1400,2);},
+      hyoshigi:()=>{[0,.24].forEach(d=>{noise(d,.06,.9,2600,6);osc(1900,d,.07,.12,'triangle');});},
+      taiko:(d=0)=>{osc(130,d,.7,.55,'sine',52);noise(d,.12,.6,180,1,'lowpass');}
+    };
+  })();
   KK.debugOn=on=>{db.debug=!!on;write();if(on)dbgButton();else{const b=document.querySelector('.kkd-btn');b&&b.remove();}};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dbgButton);else setTimeout(dbgButton,0);
   if('serviceWorker' in navigator&&location.protocol==='https:'){
